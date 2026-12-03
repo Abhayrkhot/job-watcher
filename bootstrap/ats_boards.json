@@ -3842,5 +3842,61 @@
     "provider": "eightfold",
     "slug": "careers.qualcomm.com/qualcomm.com",
     "company": "Qualcomm"
+  },
+  {
+    "provider": "eightfold",
+    "slug": "apply.careers.microsoft.com/microsoft.com",
+    "company": "Microsoft"
+  },
+  {
+    "provider": "eightfold",
+    "slug": "explore.jobs.netflix.net/netflix.com",
+    "company": "Netflix",
+    "api": "v2"
+  },
+  {
+    "provider": "eightfold",
+    "slug": "careers.lamresearch.com/lamresearch.com",
+    "company": "Lam Research"
+  },
+  {
+    "provider": "eightfold",
+    "slug": "jobs.ford.com/ford.com",
+    "company": "Ford"
+  },
+  {
+    "provider": "eightfold",
+    "slug": "careers.deere.com/johndeere.com",
+    "company": "John Deere"
+  },
+  {
+    "provider": "jibe",
+    "slug": "careers.amd.com",
+    "company": "AMD"
+  },
+  {
+    "provider": "jibe",
+    "slug": "careers.rivian.com",
+    "company": "Rivian"
+  },
+  {
+    "provider": "jibe",
+    "slug": "www.github.careers",
+    "company": "GitHub"
+  },
+  {
+    "provider": "jibe",
+    "slug": "careers.garmin.com",
+    "company": "Garmin"
+  },
+  {
+    "provider": "jibe",
+    "slug": "careers.docusign.com",
+    "company": "DocuSign"
+  },
+  {
+    "provider": "jibe",
+    "slug": "careers.costco.com",
+    "company": "Costco"
   }
 ]

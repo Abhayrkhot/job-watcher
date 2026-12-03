@@ -41,7 +41,7 @@ read at the cadence of the watcher's normal polling.
 All readers share the global limits: 8 concurrent requests, at most 25 detail
 fetches per board per poll, and the first poll of a board records existing IDs,
 fetching details only for postings its list dates within the last day. Taleo, SuccessFactors, and Avature boards are not
-polled, and Eightfold only for the company listed below.
+polled, and Eightfold and Jibe only for the companies listed below.
 
 ### iCIMS and UKG
 
@@ -88,9 +88,33 @@ polling cadence (one board per company).
 | Meta | `GET https://www.metacareers.com/jobs/sitemap.xml`, then `GET /profile/job_details/<id>/` for new IDs, reading the schema.org `JobPosting` | Sitemap once per poll; job pages only for new IDs, at most 25 per poll |
 | Qualcomm (Eightfold) | `GET https://careers.qualcomm.com/api/pcsx/search` (US, newest first) and `/api/pcsx/position_details` | 10 per page, at most 5 pages; details only for new IDs |
 
-Microsoft's careers search API (`apply.careers.microsoft.com/api/pcsx/search`)
-answered 429 to every request from an honest client on 2026-11-27, from two
-networks, so it is not read.
+### Watchlist companies (2026-12-03)
+
+Enabled on 2026-12-03 by the owner's decision: the watcher must cover every big tech
+company, AI lab, and startup on `bootstrap/watchlist.json`, not only those that appear
+on Simplify's lists. Same rules as above: what the public careers site itself calls,
+no login or cookies, honest User-Agent, normal polling cadence, one board per site.
+
+| Source | Endpoint | Constraints |
+| --- | --- | --- |
+| Eightfold PCSX (Microsoft, Lam Research, Ford, John Deere) | `GET https://<careers host>/api/pcsx/search` (US, newest first) and `/api/pcsx/position_details` | As Qualcomm. Microsoft answers 429 to a burst (on 2026-11-27 every request; on 2026-12-03 the second of two requests seconds apart, and normally again a minute later), so its requests are 15 s apart, one list page and two details per poll, and detail reads stop for the run at the first 429 |
+| Eightfold apply/v2 (Netflix) | `GET https://explore.jobs.netflix.net/api/apply/v2/jobs` (US, newest first) | 10 per page, at most 5 pages while they hold recent postings; the list carries the description, so no detail calls |
+| Jibe (AMD, Rivian, GitHub, Garmin, DocuSign, Costco) | `GET https://<careers host>/api/jobs?location=United States&sortBy=posted_date&descending=true` (the JSON the site's search page loads) | One request of 100 per poll; the list carries the description |
+| Watchlist lookups (`tools/watchlist.py find`, run by hand) | GET of the company's careers pages (`/careers`, `careers.<domain>`, `jobs.<domain>`, homepage), its Jibe search API, then the public Greenhouse, Ashby, and Lever list endpoints under up to three guesses of its board name, with the board's own name or website page | 10 s timeout and 3 MB cap per page; 8 companies at a time; a guessed board counts only when its own name or website is the company's |
+
+### VC portfolio job boards (board discovery)
+
+Enabled on 2026-12-03 by the owner's decision, so new startups and AI labs are found
+without waiting for Simplify to list them. Venture firms' portfolio job boards run on
+Getro and call its public search API; it is read only to learn which company boards to
+poll. Getro's own listings are never alerted, and Getro links to LinkedIn are ignored.
+
+| Source | Endpoint | Constraints |
+| --- | --- | --- |
+| Getro | `POST https://api.getro.com/api/v2/collections/<network>/search/jobs` for Accel, General Catalyst, Khosla, Insight, Thrive, Menlo, GGV, 8VC, and NFX, filtered to entry-level and associate US software, data, and IT jobs | Each network at most every 3 hours; 20 per page, at most 15 pages, back to two weeks; excluded companies and deny-listed boards are skipped |
+
+Consider-hosted boards (Sequoia, Kleiner Perkins, Lightspeed, Bessemer, GV, Felicis)
+need a session token from the page, so they are not read.
 
 ## Posting pages for Simplify backstop jobs
 

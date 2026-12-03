@@ -1191,6 +1191,7 @@ class MainRunTests(unittest.TestCase):
             patch("job_watcher.send_health_report_if_due"),
             patch("job_watcher.fetch_simplify", return_value=[]),
             patch("job_watcher.fetch_jobright", return_value=[]),
+            patch("job_watcher.fetch_getro"),
             patch("job_watcher.sys.argv", ["job_watcher.py"]),
         ]
         if fetch_json is not None:
@@ -1291,6 +1292,7 @@ class MainRunTests(unittest.TestCase):
                     patch("job_watcher.fetch_due_aggregators", return_value=[]), \
                     patch("job_watcher.fetch_simplify", return_value=[]), \
                     patch("job_watcher.fetch_jobright", return_value=[]), \
+                    patch("job_watcher.fetch_getro"), \
                     patch("job_watcher.send_health_report_if_due"), \
                     patch("job_watcher.sys.argv", ["job_watcher.py"]), \
                     patch("job_watcher.send_push"), \
@@ -2251,6 +2253,190 @@ class DiscoveryTests(unittest.TestCase):
         with patch("job_watcher.urllib.request.urlopen", side_effect=not_modified):
             self.assertIsNone(job_watcher.fetch_conditional(connection, "https://x/l.json"))
         self.assertEqual(seen, ['"v1"'])
+
+
+class CoverageReaderTests(unittest.TestCase):
+    """Readers and discovery added for the big-tech, AI-lab and startup watchlist."""
+    NOW = int(time.time())
+
+    def test_netflix_v2_list_carries_descriptions_so_no_detail_calls(self):
+        midnight = self.NOW - self.NOW % 86400
+        urls = []
+
+        def fetch(url, data=None):
+            urls.append(url)
+            return {"positions": [
+                {"id": 790, "name": "Software Engineer (L4), Platform", "t_create": midnight,
+                 "locations": ["Los Gatos,California,United States of America"],
+                 "canonicalPositionUrl": "https://explore.jobs.netflix.net/careers/job/790",
+                 "job_description": "<p>New grads welcome. Bachelor's degree in CS.</p>"},
+                {"id": 700, "name": "Software Engineer", "t_create": 1721692800},
+            ]}
+
+        board = dict(job_watcher.BIG_TECH_HOSTS["explore.jobs.netflix.net"])
+        with patch("job_watcher.fetch_json", side_effect=fetch):
+            jobs = job_watcher.fetch_eightfold_board(board, self.NOW)
+        self.assertEqual(len(urls), 1)
+        self.assertIn("/api/apply/v2/jobs?domain=netflix.com", urls[0])
+        self.assertEqual([job["url"] for job in jobs], ["https://explore.jobs.netflix.net/careers/job/790"])
+        self.assertIn("United States", jobs[0]["locations"])
+        self.assertIn("New grads welcome", jobs[0]["description"])
+        self.assertEqual(jobs[0]["company_name"], "Netflix")
+        self.assertTrue(matches(jobs[0]))
+
+    def test_microsoft_reads_one_page_and_two_descriptions_a_poll(self):
+        details = []
+
+        def fetch(url, data=None):
+            if "/search?" in url:
+                return {"data": {"positions": [
+                    {"id": n, "name": "Software Engineer", "postedTs": self.NOW - 600} for n in range(10)
+                ]}}
+            details.append(url)
+            return {"data": {"name": "Software Engineer", "jobDescription": "Bachelor's degree.",
+                             "locations": ["Redmond, Washington, United States"]}}
+
+        board = dict(job_watcher.BIG_TECH_HOSTS["apply.careers.microsoft.com"])
+        with patch("job_watcher.fetch_json", side_effect=fetch), patch("job_watcher.time.sleep") as sleep:
+            jobs = job_watcher.fetch_eightfold_board(board, self.NOW)
+        self.assertEqual(len(details), 2)
+        self.assertEqual(len(jobs), 2)
+        self.assertEqual(board["_pending_details"], 8)  # read on the next run
+        self.assertTrue(sleep.called)  # requests to Microsoft are spaced out
+
+    def test_detail_reads_stop_at_the_first_429(self):
+        calls = []
+
+        def one(job_id, payload):
+            calls.append(job_id)
+            raise urllib.error.HTTPError("https://x", 429, "Too Many Requests", None, None)
+
+        plan = job_watcher.DetailPlan({"provider": "eightfold", "slug": "x/y"})
+        for n in range(5):
+            plan.consider(n, "Software Engineer")
+        self.assertEqual(plan.details(one), [])
+        self.assertEqual(calls, ["0"])
+        self.assertEqual(plan.board["_pending_details"], 5)
+
+    def test_jibe_lists_recent_us_jobs_with_descriptions(self):
+        posted = datetime.fromtimestamp(self.NOW - 3600, timezone.utc).strftime("%Y-%m-%dT%H:%M:%S+0000")
+        payload = {"jobs": [
+            {"data": {"req_id": "106990", "slug": "106990", "title": "Software Engineer New College Grad",
+                      "posted_date": posted, "full_location": "Austin, Texas", "location_name": "US,TX,Austin",
+                      "country_code": "US", "description": "<p>Write drivers.</p>",
+                      "qualifications": "<ul><li>BS in Computer Engineering</li></ul>"}},
+            {"data": {"req_id": "90000", "slug": "90000", "title": "Software Engineer",
+                      "posted_date": "2025-01-01T00:00:00+0000", "country_code": "US"}},
+        ]}
+        board = dict(job_watcher.BIG_TECH_HOSTS["careers.amd.com"])
+        with patch("job_watcher.fetch_json", return_value=payload) as fetch:
+            jobs = job_watcher.fetch_jibe_board(board, self.NOW)
+        self.assertIn("location=United%20States", fetch.call_args[0][0])
+        self.assertEqual([job["url"] for job in jobs], ["https://careers.amd.com/jobs/106990"])
+        self.assertEqual(jobs[0]["locations"], ["Austin, Texas", "US,TX,Austin", "United States"])
+        self.assertIn("BS in Computer Engineering", jobs[0]["description"])
+        self.assertTrue(matches(jobs[0]))
+
+    def test_new_career_site_links_map_to_their_boards(self):
+        self.assertEqual(job_watcher.board_from_url("https://careers.amd.com/careers-home/jobs/1?lang=en-us")["provider"], "jibe")
+        netflix = job_watcher.board_from_url("https://explore.jobs.netflix.net/careers/job/790")
+        self.assertEqual((netflix["provider"], netflix["api"]), ("eightfold", "v2"))
+        microsoft = job_watcher.board_from_url("https://jobs.careers.microsoft.com/global/en/job/123")
+        self.assertEqual(microsoft["slug"], "apply.careers.microsoft.com/microsoft.com")
+        self.assertIn("jibe", job_watcher.SUPPORTED_PROVIDERS)
+
+    @staticmethod
+    def getro_job(company, url, created):
+        return {"title": "Software Engineer", "url": url, "created_at": created, "organization": {"name": company}}
+
+    def test_getro_boards_come_from_ats_links_only(self):
+        jobs = [
+            self.getro_job("Acme AI", "https://job-boards.greenhouse.io/acmeai/jobs/1", self.NOW),
+            self.getro_job("Acme AI", "https://job-boards.greenhouse.io/acmeai/jobs/2", self.NOW),
+            self.getro_job("Linked Co", "https://www.linkedin.com/jobs/view/123", self.NOW),
+            self.getro_job("Known", "https://jobs.ashbyhq.com/known/abc", self.NOW),
+            self.getro_job("Jane Street", "https://jobs.lever.co/janestreet/1", self.NOW),
+        ]
+        found = job_watcher.getro_boards(jobs, {"ashby:known"}, "getro-accel")
+        self.assertEqual([(b["provider"], b["slug"], b["company"], b["source"]) for b in found],
+                         [("greenhouse", "acmeai", "Acme AI", "getro-accel")])
+
+    def test_getro_pages_back_two_weeks_and_runs_every_three_hours(self):
+        old = self.NOW - 20 * 86400
+        pages = [
+            [self.getro_job(f"Co{n}", f"https://jobs.ashbyhq.com/co{n}/x", self.NOW) for n in range(20)],
+            [self.getro_job(f"Old{n}", f"https://jobs.ashbyhq.com/old{n}/x", old) for n in range(20)],
+        ]
+        requests = []
+
+        def fetch(url, data=None):
+            body = json.loads(data)
+            requests.append((url, body["page"]))
+            self.assertEqual(body["filters"], job_watcher.GETRO_FILTERS)
+            return {"results": {"jobs": pages[body["page"]] if body["page"] < len(pages) else []}}
+
+        connection = sqlite3.connect(":memory:")
+        self.addCleanup(connection.close)
+        connection.execute("CREATE TABLE source_checks (source TEXT PRIMARY KEY, last_checked INTEGER NOT NULL)")
+        registry = Path(tempfile.mkdtemp()) / "ats_boards.json"
+        registry.write_text(json.dumps([{"provider": "ashby", "slug": "co0"}]))
+        with patch("job_watcher.fetch_json", side_effect=fetch), \
+                patch("job_watcher.GETRO_NETWORKS", {"accel": 8672}), \
+                patch("job_watcher.load_board_denylist", return_value=set()):
+            job_watcher.fetch_getro(connection, [{"provider": "ashby", "slug": "co0"}], self.NOW, registry)
+            job_watcher.fetch_getro(connection, [], self.NOW + 600, registry)
+        self.assertEqual(requests, [(job_watcher.GETRO_SEARCH_URL.format(network=8672), 0),
+                                    (job_watcher.GETRO_SEARCH_URL.format(network=8672), 1)])
+        slugs = [board["slug"] for board in json.loads(registry.read_text())]
+        self.assertEqual(len(slugs), 40)  # co0 was known; the 19 others and 20 old ones are new
+        self.assertEqual(slugs.count("co0"), 1)
+
+
+class WatchlistToolTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        import importlib.util
+        spec = importlib.util.spec_from_file_location(
+            "watchlist_tool", Path(__file__).resolve().parent / "tools" / "watchlist.py")
+        cls.tool = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(cls.tool)
+
+    def test_watchlist_entries_are_well_formed(self):
+        entries = self.tool.load_watchlist()
+        self.assertGreater(len(entries), 400)
+        self.assertEqual({entry["kind"] for entry in entries}, {"big-tech", "ai-lab", "startup"})
+        keys = [job_watcher.company_key(entry["company"]) for entry in entries]
+        self.assertEqual(len(keys), len(set(keys)))
+
+    def test_coverage_matches_by_company_or_board_name(self):
+        watchlist = [
+            {"company": "Stripe", "domain": "stripe.com", "kind": "big-tech"},
+            {"company": "Anysphere", "domain": "anysphere.inc", "kind": "ai-lab"},
+            {"company": "Netflix", "domain": "netflix.com", "kind": "big-tech"},
+        ]
+        boards = [{"provider": "greenhouse", "slug": "stripe"},
+                  {"provider": "ashby", "slug": "cursor", "company": "Anysphere"}]
+        covered, missing = self.tool.coverage(watchlist, boards)
+        self.assertEqual([entry["company"] for entry in covered], ["Stripe", "Anysphere"])
+        self.assertEqual([entry["company"] for entry in missing], ["Netflix"])
+
+    def test_a_guessed_board_needs_the_companys_name(self):
+        entry = {"company": "Glean", "domain": "glean.com", "kind": "ai-lab"}
+        self.assertTrue(self.tool.name_matches(entry, "Glean"))
+        self.assertTrue(self.tool.name_matches({"company": "Hims & Hers", "domain": "hims.com"},
+                                               "Hims & Hers | https://www.hims.com"))
+        self.assertFalse(self.tool.name_matches({"company": "Neon", "domain": "neon.tech"},
+                                                "Neon Pagamentos | https://jobs.lever.co/neon"))
+        self.assertFalse(self.tool.name_matches({"company": "LinkedIn", "domain": "linkedin.com"},
+                                                "LinkedIn Partner Sandbox - RSC test"))
+        self.assertFalse(self.tool.name_matches({"company": "Basis", "domain": "getbasis.ai"},
+                                                "Basis | https://basis.com/company/"))
+
+    def test_a_linked_board_without_a_name_must_carry_the_company_in_its_slug(self):
+        entry = {"company": "World Labs", "domain": "worldlabs.ai", "kind": "ai-lab"}
+        self.assertFalse(self.tool.names_company(entry, {"provider": "icims", "slug": "careers-amd.icims.com"}))
+        self.assertTrue(self.tool.names_company({"company": "Arm", "domain": "arm.com"},
+                                                {"provider": "icims", "slug": "earlycareers-arm.icims.com"}))
 
 
 if __name__ == "__main__":

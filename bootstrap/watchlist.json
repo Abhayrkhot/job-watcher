@@ -1,0 +1,2502 @@
+[
+ {
+  "company": "Google",
+  "domain": "google.com",
+  "kind": "big-tech"
+ },
+ {
+  "company": "Meta",
+  "domain": "meta.com",
+  "kind": "big-tech"
+ },
+ {
+  "company": "Apple",
+  "domain": "apple.com",
+  "kind": "big-tech"
+ },
+ {
+  "company": "Amazon",
+  "domain": "amazon.com",
+  "kind": "big-tech"
+ },
+ {
+  "company": "Amazon Web Services",
+  "domain": "aws.amazon.com",
+  "kind": "big-tech"
+ },
+ {
+  "company": "Microsoft",
+  "domain": "microsoft.com",
+  "kind": "big-tech"
+ },
+ {
+  "company": "Netflix",
+  "domain": "netflix.com",
+  "kind": "big-tech"
+ },
+ {
+  "company": "NVIDIA",
+  "domain": "nvidia.com",
+  "kind": "big-tech"
+ },
+ {
+  "company": "Salesforce",
+  "domain": "salesforce.com",
+  "kind": "big-tech"
+ },
+ {
+  "company": "Oracle",
+  "domain": "oracle.com",
+  "kind": "big-tech"
+ },
+ {
+  "company": "Adobe",
+  "domain": "adobe.com",
+  "kind": "big-tech"
+ },
+ {
+  "company": "IBM",
+  "domain": "ibm.com",
+  "kind": "big-tech"
+ },
+ {
+  "company": "Intel",
+  "domain": "intel.com",
+  "kind": "big-tech"
+ },
+ {
+  "company": "AMD",
+  "domain": "amd.com",
+  "kind": "big-tech"
+ },
+ {
+  "company": "Qualcomm",
+  "domain": "qualcomm.com",
+  "kind": "big-tech"
+ },
+ {
+  "company": "Cisco",
+  "domain": "cisco.com",
+  "kind": "big-tech"
+ },
+ {
+  "company": "Broadcom",
+  "domain": "broadcom.com",
+  "kind": "big-tech"
+ },
+ {
+  "company": "Micron",
+  "domain": "micron.com",
+  "kind": "big-tech"
+ },
+ {
+  "company": "Texas Instruments",
+  "domain": "ti.com",
+  "kind": "big-tech"
+ },
+ {
+  "company": "Dell Technologies",
+  "domain": "dell.com",
+  "kind": "big-tech"
+ },
+ {
+  "company": "HP",
+  "domain": "hp.com",
+  "kind": "big-tech"
+ },
+ {
+  "company": "Hewlett Packard Enterprise",
+  "domain": "hpe.com",
+  "kind": "big-tech"
+ },
+ {
+  "company": "ServiceNow",
+  "domain": "servicenow.com",
+  "kind": "big-tech"
+ },
+ {
+  "company": "Workday",
+  "domain": "workday.com",
+  "kind": "big-tech"
+ },
+ {
+  "company": "Intuit",
+  "domain": "intuit.com",
+  "kind": "big-tech"
+ },
+ {
+  "company": "PayPal",
+  "domain": "paypal.com",
+  "kind": "big-tech"
+ },
+ {
+  "company": "Block",
+  "domain": "block.xyz",
+  "kind": "big-tech"
+ },
+ {
+  "company": "Stripe",
+  "domain": "stripe.com",
+  "kind": "big-tech"
+ },
+ {
+  "company": "Uber",
+  "domain": "uber.com",
+  "kind": "big-tech"
+ },
+ {
+  "company": "Lyft",
+  "domain": "lyft.com",
+  "kind": "big-tech"
+ },
+ {
+  "company": "Airbnb",
+  "domain": "airbnb.com",
+  "kind": "big-tech"
+ },
+ {
+  "company": "DoorDash",
+  "domain": "doordash.com",
+  "kind": "big-tech"
+ },
+ {
+  "company": "Instacart",
+  "domain": "instacart.com",
+  "kind": "big-tech"
+ },
+ {
+  "company": "Snap",
+  "domain": "snap.com",
+  "kind": "big-tech"
+ },
+ {
+  "company": "Pinterest",
+  "domain": "pinterest.com",
+  "kind": "big-tech"
+ },
+ {
+  "company": "Reddit",
+  "domain": "redditinc.com",
+  "kind": "big-tech"
+ },
+ {
+  "company": "LinkedIn",
+  "domain": "linkedin.com",
+  "kind": "big-tech"
+ },
+ {
+  "company": "X",
+  "domain": "x.com",
+  "kind": "big-tech"
+ },
+ {
+  "company": "Spotify",
+  "domain": "spotify.com",
+  "kind": "big-tech"
+ },
+ {
+  "company": "Shopify",
+  "domain": "shopify.com",
+  "kind": "big-tech"
+ },
+ {
+  "company": "Atlassian",
+  "domain": "atlassian.com",
+  "kind": "big-tech"
+ },
+ {
+  "company": "Zoom",
+  "domain": "zoom.com",
+  "kind": "big-tech"
+ },
+ {
+  "company": "Dropbox",
+  "domain": "dropbox.com",
+  "kind": "big-tech"
+ },
+ {
+  "company": "Box",
+  "domain": "box.com",
+  "kind": "big-tech"
+ },
+ {
+  "company": "Twilio",
+  "domain": "twilio.com",
+  "kind": "big-tech"
+ },
+ {
+  "company": "Cloudflare",
+  "domain": "cloudflare.com",
+  "kind": "big-tech"
+ },
+ {
+  "company": "Datadog",
+  "domain": "datadoghq.com",
+  "kind": "big-tech"
+ },
+ {
+  "company": "Snowflake",
+  "domain": "snowflake.com",
+  "kind": "big-tech"
+ },
+ {
+  "company": "Databricks",
+  "domain": "databricks.com",
+  "kind": "big-tech"
+ },
+ {
+  "company": "MongoDB",
+  "domain": "mongodb.com",
+  "kind": "big-tech"
+ },
+ {
+  "company": "Elastic",
+  "domain": "elastic.co",
+  "kind": "big-tech"
+ },
+ {
+  "company": "Okta",
+  "domain": "okta.com",
+  "kind": "big-tech"
+ },
+ {
+  "company": "CrowdStrike",
+  "domain": "crowdstrike.com",
+  "kind": "big-tech"
+ },
+ {
+  "company": "Palo Alto Networks",
+  "domain": "paloaltonetworks.com",
+  "kind": "big-tech"
+ },
+ {
+  "company": "Fortinet",
+  "domain": "fortinet.com",
+  "kind": "big-tech"
+ },
+ {
+  "company": "Zscaler",
+  "domain": "zscaler.com",
+  "kind": "big-tech"
+ },
+ {
+  "company": "SentinelOne",
+  "domain": "sentinelone.com",
+  "kind": "big-tech"
+ },
+ {
+  "company": "Autodesk",
+  "domain": "autodesk.com",
+  "kind": "big-tech"
+ },
+ {
+  "company": "Synopsys",
+  "domain": "synopsys.com",
+  "kind": "big-tech"
+ },
+ {
+  "company": "Cadence",
+  "domain": "cadence.com",
+  "kind": "big-tech"
+ },
+ {
+  "company": "Arm",
+  "domain": "arm.com",
+  "kind": "big-tech"
+ },
+ {
+  "company": "Marvell",
+  "domain": "marvell.com",
+  "kind": "big-tech"
+ },
+ {
+  "company": "Analog Devices",
+  "domain": "analog.com",
+  "kind": "big-tech"
+ },
+ {
+  "company": "Applied Materials",
+  "domain": "appliedmaterials.com",
+  "kind": "big-tech"
+ },
+ {
+  "company": "Lam Research",
+  "domain": "lamresearch.com",
+  "kind": "big-tech"
+ },
+ {
+  "company": "KLA",
+  "domain": "kla.com",
+  "kind": "big-tech"
+ },
+ {
+  "company": "Western Digital",
+  "domain": "westerndigital.com",
+  "kind": "big-tech"
+ },
+ {
+  "company": "Seagate",
+  "domain": "seagate.com",
+  "kind": "big-tech"
+ },
+ {
+  "company": "NetApp",
+  "domain": "netapp.com",
+  "kind": "big-tech"
+ },
+ {
+  "company": "Pure Storage",
+  "domain": "purestorage.com",
+  "kind": "big-tech"
+ },
+ {
+  "company": "Nutanix",
+  "domain": "nutanix.com",
+  "kind": "big-tech"
+ },
+ {
+  "company": "Juniper Networks",
+  "domain": "juniper.net",
+  "kind": "big-tech"
+ },
+ {
+  "company": "Arista Networks",
+  "domain": "arista.com",
+  "kind": "big-tech"
+ },
+ {
+  "company": "Roblox",
+  "domain": "roblox.com",
+  "kind": "big-tech"
+ },
+ {
+  "company": "Electronic Arts",
+  "domain": "ea.com",
+  "kind": "big-tech"
+ },
+ {
+  "company": "Epic Games",
+  "domain": "epicgames.com",
+  "kind": "big-tech"
+ },
+ {
+  "company": "Riot Games",
+  "domain": "riotgames.com",
+  "kind": "big-tech"
+ },
+ {
+  "company": "Unity",
+  "domain": "unity.com",
+  "kind": "big-tech"
+ },
+ {
+  "company": "Take-Two Interactive",
+  "domain": "take2games.com",
+  "kind": "big-tech"
+ },
+ {
+  "company": "Tesla",
+  "domain": "tesla.com",
+  "kind": "big-tech"
+ },
+ {
+  "company": "Rivian",
+  "domain": "rivian.com",
+  "kind": "big-tech"
+ },
+ {
+  "company": "Lucid Motors",
+  "domain": "lucidmotors.com",
+  "kind": "big-tech"
+ },
+ {
+  "company": "Waymo",
+  "domain": "waymo.com",
+  "kind": "big-tech"
+ },
+ {
+  "company": "Zoox",
+  "domain": "zoox.com",
+  "kind": "big-tech"
+ },
+ {
+  "company": "Aurora",
+  "domain": "aurora.tech",
+  "kind": "big-tech"
+ },
+ {
+  "company": "Nuro",
+  "domain": "nuro.ai",
+  "kind": "big-tech"
+ },
+ {
+  "company": "Expedia Group",
+  "domain": "expediagroup.com",
+  "kind": "big-tech"
+ },
+ {
+  "company": "Booking Holdings",
+  "domain": "bookingholdings.com",
+  "kind": "big-tech"
+ },
+ {
+  "company": "eBay",
+  "domain": "ebay.com",
+  "kind": "big-tech"
+ },
+ {
+  "company": "Etsy",
+  "domain": "etsy.com",
+  "kind": "big-tech"
+ },
+ {
+  "company": "Wayfair",
+  "domain": "wayfair.com",
+  "kind": "big-tech"
+ },
+ {
+  "company": "Zillow",
+  "domain": "zillow.com",
+  "kind": "big-tech"
+ },
+ {
+  "company": "Yelp",
+  "domain": "yelp.com",
+  "kind": "big-tech"
+ },
+ {
+  "company": "GoDaddy",
+  "domain": "godaddy.com",
+  "kind": "big-tech"
+ },
+ {
+  "company": "Squarespace",
+  "domain": "squarespace.com",
+  "kind": "big-tech"
+ },
+ {
+  "company": "HubSpot",
+  "domain": "hubspot.com",
+  "kind": "big-tech"
+ },
+ {
+  "company": "Zendesk",
+  "domain": "zendesk.com",
+  "kind": "big-tech"
+ },
+ {
+  "company": "DocuSign",
+  "domain": "docusign.com",
+  "kind": "big-tech"
+ },
+ {
+  "company": "Asana",
+  "domain": "asana.com",
+  "kind": "big-tech"
+ },
+ {
+  "company": "Confluent",
+  "domain": "confluent.io",
+  "kind": "big-tech"
+ },
+ {
+  "company": "GitLab",
+  "domain": "gitlab.com",
+  "kind": "big-tech"
+ },
+ {
+  "company": "GitHub",
+  "domain": "github.com",
+  "kind": "big-tech"
+ },
+ {
+  "company": "Grammarly",
+  "domain": "grammarly.com",
+  "kind": "big-tech"
+ },
+ {
+  "company": "Duolingo",
+  "domain": "duolingo.com",
+  "kind": "big-tech"
+ },
+ {
+  "company": "Robinhood",
+  "domain": "robinhood.com",
+  "kind": "big-tech"
+ },
+ {
+  "company": "Coinbase",
+  "domain": "coinbase.com",
+  "kind": "big-tech"
+ },
+ {
+  "company": "Affirm",
+  "domain": "affirm.com",
+  "kind": "big-tech"
+ },
+ {
+  "company": "SoFi",
+  "domain": "sofi.com",
+  "kind": "big-tech"
+ },
+ {
+  "company": "Chime",
+  "domain": "chime.com",
+  "kind": "big-tech"
+ },
+ {
+  "company": "Plaid",
+  "domain": "plaid.com",
+  "kind": "big-tech"
+ },
+ {
+  "company": "Toast",
+  "domain": "toasttab.com",
+  "kind": "big-tech"
+ },
+ {
+  "company": "Samsara",
+  "domain": "samsara.com",
+  "kind": "big-tech"
+ },
+ {
+  "company": "Palantir",
+  "domain": "palantir.com",
+  "kind": "big-tech"
+ },
+ {
+  "company": "Bloomberg",
+  "domain": "bloomberg.com",
+  "kind": "big-tech"
+ },
+ {
+  "company": "Visa",
+  "domain": "visa.com",
+  "kind": "big-tech"
+ },
+ {
+  "company": "Mastercard",
+  "domain": "mastercard.com",
+  "kind": "big-tech"
+ },
+ {
+  "company": "American Express",
+  "domain": "americanexpress.com",
+  "kind": "big-tech"
+ },
+ {
+  "company": "Capital One",
+  "domain": "capitalone.com",
+  "kind": "big-tech"
+ },
+ {
+  "company": "JPMorgan Chase",
+  "domain": "jpmorganchase.com",
+  "kind": "big-tech"
+ },
+ {
+  "company": "Goldman Sachs",
+  "domain": "goldmansachs.com",
+  "kind": "big-tech"
+ },
+ {
+  "company": "Morgan Stanley",
+  "domain": "morganstanley.com",
+  "kind": "big-tech"
+ },
+ {
+  "company": "Bank of America",
+  "domain": "bankofamerica.com",
+  "kind": "big-tech"
+ },
+ {
+  "company": "Wells Fargo",
+  "domain": "wellsfargo.com",
+  "kind": "big-tech"
+ },
+ {
+  "company": "Citi",
+  "domain": "citigroup.com",
+  "kind": "big-tech"
+ },
+ {
+  "company": "Fidelity Investments",
+  "domain": "fidelity.com",
+  "kind": "big-tech"
+ },
+ {
+  "company": "Walmart",
+  "domain": "walmart.com",
+  "kind": "big-tech"
+ },
+ {
+  "company": "Target",
+  "domain": "target.com",
+  "kind": "big-tech"
+ },
+ {
+  "company": "The Home Depot",
+  "domain": "homedepot.com",
+  "kind": "big-tech"
+ },
+ {
+  "company": "Lowe's",
+  "domain": "lowes.com",
+  "kind": "big-tech"
+ },
+ {
+  "company": "Costco",
+  "domain": "costco.com",
+  "kind": "big-tech"
+ },
+ {
+  "company": "Verizon",
+  "domain": "verizon.com",
+  "kind": "big-tech"
+ },
+ {
+  "company": "AT&T",
+  "domain": "att.com",
+  "kind": "big-tech"
+ },
+ {
+  "company": "T-Mobile",
+  "domain": "t-mobile.com",
+  "kind": "big-tech"
+ },
+ {
+  "company": "Comcast",
+  "domain": "comcast.com",
+  "kind": "big-tech"
+ },
+ {
+  "company": "Disney",
+  "domain": "disney.com",
+  "kind": "big-tech"
+ },
+ {
+  "company": "Warner Bros. Discovery",
+  "domain": "wbd.com",
+  "kind": "big-tech"
+ },
+ {
+  "company": "Paramount",
+  "domain": "paramount.com",
+  "kind": "big-tech"
+ },
+ {
+  "company": "Sony",
+  "domain": "sony.com",
+  "kind": "big-tech"
+ },
+ {
+  "company": "Samsung",
+  "domain": "samsung.com",
+  "kind": "big-tech"
+ },
+ {
+  "company": "Siemens",
+  "domain": "siemens.com",
+  "kind": "big-tech"
+ },
+ {
+  "company": "Bosch",
+  "domain": "bosch.com",
+  "kind": "big-tech"
+ },
+ {
+  "company": "General Motors",
+  "domain": "gm.com",
+  "kind": "big-tech"
+ },
+ {
+  "company": "Ford",
+  "domain": "ford.com",
+  "kind": "big-tech"
+ },
+ {
+  "company": "Toyota",
+  "domain": "toyota.com",
+  "kind": "big-tech"
+ },
+ {
+  "company": "John Deere",
+  "domain": "deere.com",
+  "kind": "big-tech"
+ },
+ {
+  "company": "Caterpillar",
+  "domain": "caterpillar.com",
+  "kind": "big-tech"
+ },
+ {
+  "company": "Honeywell",
+  "domain": "honeywell.com",
+  "kind": "big-tech"
+ },
+ {
+  "company": "GE HealthCare",
+  "domain": "gehealthcare.com",
+  "kind": "big-tech"
+ },
+ {
+  "company": "Philips",
+  "domain": "philips.com",
+  "kind": "big-tech"
+ },
+ {
+  "company": "Medtronic",
+  "domain": "medtronic.com",
+  "kind": "big-tech"
+ },
+ {
+  "company": "Epic Systems",
+  "domain": "epic.com",
+  "kind": "big-tech"
+ },
+ {
+  "company": "Garmin",
+  "domain": "garmin.com",
+  "kind": "big-tech"
+ },
+ {
+  "company": "Logitech",
+  "domain": "logitech.com",
+  "kind": "big-tech"
+ },
+ {
+  "company": "Akamai",
+  "domain": "akamai.com",
+  "kind": "big-tech"
+ },
+ {
+  "company": "Equinix",
+  "domain": "equinix.com",
+  "kind": "big-tech"
+ },
+ {
+  "company": "DigitalOcean",
+  "domain": "digitalocean.com",
+  "kind": "big-tech"
+ },
+ {
+  "company": "Twitch",
+  "domain": "twitch.tv",
+  "kind": "big-tech"
+ },
+ {
+  "company": "Discord",
+  "domain": "discord.com",
+  "kind": "big-tech"
+ },
+ {
+  "company": "Figma",
+  "domain": "figma.com",
+  "kind": "big-tech"
+ },
+ {
+  "company": "Canva",
+  "domain": "canva.com",
+  "kind": "big-tech"
+ },
+ {
+  "company": "Notion",
+  "domain": "notion.so",
+  "kind": "big-tech"
+ },
+ {
+  "company": "Airtable",
+  "domain": "airtable.com",
+  "kind": "big-tech"
+ },
+ {
+  "company": "Indeed",
+  "domain": "indeed.com",
+  "kind": "big-tech"
+ },
+ {
+  "company": "Glassdoor",
+  "domain": "glassdoor.com",
+  "kind": "big-tech"
+ },
+ {
+  "company": "Nextdoor",
+  "domain": "nextdoor.com",
+  "kind": "big-tech"
+ },
+ {
+  "company": "Quora",
+  "domain": "quora.com",
+  "kind": "big-tech"
+ },
+ {
+  "company": "Peloton",
+  "domain": "onepeloton.com",
+  "kind": "big-tech"
+ },
+ {
+  "company": "Lucid Software",
+  "domain": "lucid.co",
+  "kind": "big-tech"
+ },
+ {
+  "company": "Qualtrics",
+  "domain": "qualtrics.com",
+  "kind": "big-tech"
+ },
+ {
+  "company": "Red Hat",
+  "domain": "redhat.com",
+  "kind": "big-tech"
+ },
+ {
+  "company": "Accenture",
+  "domain": "accenture.com",
+  "kind": "big-tech"
+ },
+ {
+  "company": "Deloitte",
+  "domain": "deloitte.com",
+  "kind": "big-tech"
+ },
+ {
+  "company": "Two Sigma",
+  "domain": "twosigma.com",
+  "kind": "big-tech"
+ },
+ {
+  "company": "Point72",
+  "domain": "point72.com",
+  "kind": "big-tech"
+ },
+ {
+  "company": "OpenAI",
+  "domain": "openai.com",
+  "kind": "ai-lab"
+ },
+ {
+  "company": "Anthropic",
+  "domain": "anthropic.com",
+  "kind": "ai-lab"
+ },
+ {
+  "company": "Google DeepMind",
+  "domain": "deepmind.google",
+  "kind": "ai-lab"
+ },
+ {
+  "company": "xAI",
+  "domain": "x.ai",
+  "kind": "ai-lab"
+ },
+ {
+  "company": "Mistral AI",
+  "domain": "mistral.ai",
+  "kind": "ai-lab"
+ },
+ {
+  "company": "Cohere",
+  "domain": "cohere.com",
+  "kind": "ai-lab"
+ },
+ {
+  "company": "Perplexity AI",
+  "domain": "perplexity.ai",
+  "kind": "ai-lab"
+ },
+ {
+  "company": "Character.AI",
+  "domain": "character.ai",
+  "kind": "ai-lab"
+ },
+ {
+  "company": "Scale AI",
+  "domain": "scale.com",
+  "kind": "ai-lab"
+ },
+ {
+  "company": "Together AI",
+  "domain": "together.ai",
+  "kind": "ai-lab"
+ },
+ {
+  "company": "Fireworks AI",
+  "domain": "fireworks.ai",
+  "kind": "ai-lab"
+ },
+ {
+  "company": "Anyscale",
+  "domain": "anyscale.com",
+  "kind": "ai-lab"
+ },
+ {
+  "company": "Modal",
+  "domain": "modal.com",
+  "kind": "ai-lab"
+ },
+ {
+  "company": "Hugging Face",
+  "domain": "huggingface.co",
+  "kind": "ai-lab"
+ },
+ {
+  "company": "Runway",
+  "domain": "runwayml.com",
+  "kind": "ai-lab"
+ },
+ {
+  "company": "Pika",
+  "domain": "pika.art",
+  "kind": "ai-lab"
+ },
+ {
+  "company": "Luma AI",
+  "domain": "lumalabs.ai",
+  "kind": "ai-lab"
+ },
+ {
+  "company": "Stability AI",
+  "domain": "stability.ai",
+  "kind": "ai-lab"
+ },
+ {
+  "company": "Reka",
+  "domain": "reka.ai",
+  "kind": "ai-lab"
+ },
+ {
+  "company": "Thinking Machines Lab",
+  "domain": "thinkingmachines.ai",
+  "kind": "ai-lab"
+ },
+ {
+  "company": "Safe Superintelligence",
+  "domain": "ssi.inc",
+  "kind": "ai-lab"
+ },
+ {
+  "company": "Reflection AI",
+  "domain": "reflection.ai",
+  "kind": "ai-lab"
+ },
+ {
+  "company": "Physical Intelligence",
+  "domain": "physicalintelligence.company",
+  "kind": "ai-lab"
+ },
+ {
+  "company": "Figure AI",
+  "domain": "figure.ai",
+  "kind": "ai-lab"
+ },
+ {
+  "company": "Skild AI",
+  "domain": "skild.ai",
+  "kind": "ai-lab"
+ },
+ {
+  "company": "1X",
+  "domain": "1x.tech",
+  "kind": "ai-lab"
+ },
+ {
+  "company": "Sierra",
+  "domain": "sierra.ai",
+  "kind": "ai-lab"
+ },
+ {
+  "company": "Harvey",
+  "domain": "harvey.ai",
+  "kind": "ai-lab"
+ },
+ {
+  "company": "Glean",
+  "domain": "glean.com",
+  "kind": "ai-lab"
+ },
+ {
+  "company": "Anysphere",
+  "domain": "anysphere.inc",
+  "kind": "ai-lab"
+ },
+ {
+  "company": "Cognition",
+  "domain": "cognition.ai",
+  "kind": "ai-lab"
+ },
+ {
+  "company": "Replit",
+  "domain": "replit.com",
+  "kind": "ai-lab"
+ },
+ {
+  "company": "Vercel",
+  "domain": "vercel.com",
+  "kind": "ai-lab"
+ },
+ {
+  "company": "Poolside",
+  "domain": "poolside.ai",
+  "kind": "ai-lab"
+ },
+ {
+  "company": "Magic",
+  "domain": "magic.dev",
+  "kind": "ai-lab"
+ },
+ {
+  "company": "Augment Code",
+  "domain": "augmentcode.com",
+  "kind": "ai-lab"
+ },
+ {
+  "company": "Sourcegraph",
+  "domain": "sourcegraph.com",
+  "kind": "ai-lab"
+ },
+ {
+  "company": "Abridge",
+  "domain": "abridge.com",
+  "kind": "ai-lab"
+ },
+ {
+  "company": "Hippocratic AI",
+  "domain": "hippocraticai.com",
+  "kind": "ai-lab"
+ },
+ {
+  "company": "Ambience Healthcare",
+  "domain": "ambiencehealthcare.com",
+  "kind": "ai-lab"
+ },
+ {
+  "company": "Hebbia",
+  "domain": "hebbia.ai",
+  "kind": "ai-lab"
+ },
+ {
+  "company": "Writer",
+  "domain": "writer.com",
+  "kind": "ai-lab"
+ },
+ {
+  "company": "Decagon",
+  "domain": "decagon.ai",
+  "kind": "ai-lab"
+ },
+ {
+  "company": "Cresta",
+  "domain": "cresta.com",
+  "kind": "ai-lab"
+ },
+ {
+  "company": "ElevenLabs",
+  "domain": "elevenlabs.io",
+  "kind": "ai-lab"
+ },
+ {
+  "company": "Deepgram",
+  "domain": "deepgram.com",
+  "kind": "ai-lab"
+ },
+ {
+  "company": "AssemblyAI",
+  "domain": "assemblyai.com",
+  "kind": "ai-lab"
+ },
+ {
+  "company": "Suno",
+  "domain": "suno.com",
+  "kind": "ai-lab"
+ },
+ {
+  "company": "Ideogram",
+  "domain": "ideogram.ai",
+  "kind": "ai-lab"
+ },
+ {
+  "company": "Black Forest Labs",
+  "domain": "bfl.ai",
+  "kind": "ai-lab"
+ },
+ {
+  "company": "Liquid AI",
+  "domain": "liquid.ai",
+  "kind": "ai-lab"
+ },
+ {
+  "company": "Cerebras",
+  "domain": "cerebras.ai",
+  "kind": "ai-lab"
+ },
+ {
+  "company": "Groq",
+  "domain": "groq.com",
+  "kind": "ai-lab"
+ },
+ {
+  "company": "SambaNova",
+  "domain": "sambanova.ai",
+  "kind": "ai-lab"
+ },
+ {
+  "company": "Etched",
+  "domain": "etched.com",
+  "kind": "ai-lab"
+ },
+ {
+  "company": "d-Matrix",
+  "domain": "d-matrix.ai",
+  "kind": "ai-lab"
+ },
+ {
+  "company": "Tenstorrent",
+  "domain": "tenstorrent.com",
+  "kind": "ai-lab"
+ },
+ {
+  "company": "Lightmatter",
+  "domain": "lightmatter.co",
+  "kind": "ai-lab"
+ },
+ {
+  "company": "Celestial AI",
+  "domain": "celestial.ai",
+  "kind": "ai-lab"
+ },
+ {
+  "company": "MatX",
+  "domain": "matx.com",
+  "kind": "ai-lab"
+ },
+ {
+  "company": "SiFive",
+  "domain": "sifive.com",
+  "kind": "ai-lab"
+ },
+ {
+  "company": "Lambda",
+  "domain": "lambda.ai",
+  "kind": "ai-lab"
+ },
+ {
+  "company": "CoreWeave",
+  "domain": "coreweave.com",
+  "kind": "ai-lab"
+ },
+ {
+  "company": "Crusoe",
+  "domain": "crusoe.ai",
+  "kind": "ai-lab"
+ },
+ {
+  "company": "Nebius",
+  "domain": "nebius.com",
+  "kind": "ai-lab"
+ },
+ {
+  "company": "Baseten",
+  "domain": "baseten.co",
+  "kind": "ai-lab"
+ },
+ {
+  "company": "Pinecone",
+  "domain": "pinecone.io",
+  "kind": "ai-lab"
+ },
+ {
+  "company": "Weaviate",
+  "domain": "weaviate.io",
+  "kind": "ai-lab"
+ },
+ {
+  "company": "LangChain",
+  "domain": "langchain.com",
+  "kind": "ai-lab"
+ },
+ {
+  "company": "LlamaIndex",
+  "domain": "llamaindex.ai",
+  "kind": "ai-lab"
+ },
+ {
+  "company": "Contextual AI",
+  "domain": "contextual.ai",
+  "kind": "ai-lab"
+ },
+ {
+  "company": "Imbue",
+  "domain": "imbue.com",
+  "kind": "ai-lab"
+ },
+ {
+  "company": "Essential AI",
+  "domain": "essential.ai",
+  "kind": "ai-lab"
+ },
+ {
+  "company": "Nous Research",
+  "domain": "nousresearch.com",
+  "kind": "ai-lab"
+ },
+ {
+  "company": "Prime Intellect",
+  "domain": "primeintellect.ai",
+  "kind": "ai-lab"
+ },
+ {
+  "company": "Periodic Labs",
+  "domain": "periodic.com",
+  "kind": "ai-lab"
+ },
+ {
+  "company": "Lila Sciences",
+  "domain": "lila.ai",
+  "kind": "ai-lab"
+ },
+ {
+  "company": "Isomorphic Labs",
+  "domain": "isomorphiclabs.com",
+  "kind": "ai-lab"
+ },
+ {
+  "company": "Recursion",
+  "domain": "recursion.com",
+  "kind": "ai-lab"
+ },
+ {
+  "company": "insitro",
+  "domain": "insitro.com",
+  "kind": "ai-lab"
+ },
+ {
+  "company": "Xaira Therapeutics",
+  "domain": "xaira.com",
+  "kind": "ai-lab"
+ },
+ {
+  "company": "EvolutionaryScale",
+  "domain": "evolutionaryscale.ai",
+  "kind": "ai-lab"
+ },
+ {
+  "company": "Chai Discovery",
+  "domain": "chaidiscovery.com",
+  "kind": "ai-lab"
+ },
+ {
+  "company": "Applied Intuition",
+  "domain": "appliedintuition.com",
+  "kind": "ai-lab"
+ },
+ {
+  "company": "Wayve",
+  "domain": "wayve.ai",
+  "kind": "ai-lab"
+ },
+ {
+  "company": "Waabi",
+  "domain": "waabi.ai",
+  "kind": "ai-lab"
+ },
+ {
+  "company": "Bright Machines",
+  "domain": "brightmachines.com",
+  "kind": "ai-lab"
+ },
+ {
+  "company": "Agility Robotics",
+  "domain": "agilityrobotics.com",
+  "kind": "ai-lab"
+ },
+ {
+  "company": "Apptronik",
+  "domain": "apptronik.com",
+  "kind": "ai-lab"
+ },
+ {
+  "company": "Boston Dynamics",
+  "domain": "bostondynamics.com",
+  "kind": "ai-lab"
+ },
+ {
+  "company": "Dyna Robotics",
+  "domain": "dyna.co",
+  "kind": "ai-lab"
+ },
+ {
+  "company": "The Bot Company",
+  "domain": "bot.co",
+  "kind": "ai-lab"
+ },
+ {
+  "company": "World Labs",
+  "domain": "worldlabs.ai",
+  "kind": "ai-lab"
+ },
+ {
+  "company": "Mercor",
+  "domain": "mercor.com",
+  "kind": "ai-lab"
+ },
+ {
+  "company": "Surge AI",
+  "domain": "surgehq.ai",
+  "kind": "ai-lab"
+ },
+ {
+  "company": "Snorkel AI",
+  "domain": "snorkel.ai",
+  "kind": "ai-lab"
+ },
+ {
+  "company": "Labelbox",
+  "domain": "labelbox.com",
+  "kind": "ai-lab"
+ },
+ {
+  "company": "Invisible Technologies",
+  "domain": "invisibletech.ai",
+  "kind": "ai-lab"
+ },
+ {
+  "company": "Turing",
+  "domain": "turing.com",
+  "kind": "ai-lab"
+ },
+ {
+  "company": "Handshake",
+  "domain": "joinhandshake.com",
+  "kind": "ai-lab"
+ },
+ {
+  "company": "Arize AI",
+  "domain": "arize.com",
+  "kind": "ai-lab"
+ },
+ {
+  "company": "Braintrust",
+  "domain": "braintrust.dev",
+  "kind": "ai-lab"
+ },
+ {
+  "company": "Vapi",
+  "domain": "vapi.ai",
+  "kind": "ai-lab"
+ },
+ {
+  "company": "Retell AI",
+  "domain": "retellai.com",
+  "kind": "ai-lab"
+ },
+ {
+  "company": "Bland AI",
+  "domain": "bland.ai",
+  "kind": "ai-lab"
+ },
+ {
+  "company": "Hume AI",
+  "domain": "hume.ai",
+  "kind": "ai-lab"
+ },
+ {
+  "company": "Tavus",
+  "domain": "tavus.io",
+  "kind": "ai-lab"
+ },
+ {
+  "company": "Synthesia",
+  "domain": "synthesia.io",
+  "kind": "ai-lab"
+ },
+ {
+  "company": "HeyGen",
+  "domain": "heygen.com",
+  "kind": "ai-lab"
+ },
+ {
+  "company": "Captions",
+  "domain": "mirage.app",
+  "kind": "ai-lab"
+ },
+ {
+  "company": "Descript",
+  "domain": "descript.com",
+  "kind": "ai-lab"
+ },
+ {
+  "company": "Gamma",
+  "domain": "gamma.app",
+  "kind": "ai-lab"
+ },
+ {
+  "company": "Jasper",
+  "domain": "jasper.ai",
+  "kind": "ai-lab"
+ },
+ {
+  "company": "Typeface",
+  "domain": "typeface.ai",
+  "kind": "ai-lab"
+ },
+ {
+  "company": "Clay",
+  "domain": "clay.com",
+  "kind": "ai-lab"
+ },
+ {
+  "company": "Attio",
+  "domain": "attio.com",
+  "kind": "ai-lab"
+ },
+ {
+  "company": "Rox",
+  "domain": "rox.com",
+  "kind": "ai-lab"
+ },
+ {
+  "company": "Unify",
+  "domain": "unifygtm.com",
+  "kind": "ai-lab"
+ },
+ {
+  "company": "11x",
+  "domain": "11x.ai",
+  "kind": "ai-lab"
+ },
+ {
+  "company": "Artisan",
+  "domain": "artisan.co",
+  "kind": "ai-lab"
+ },
+ {
+  "company": "Lovable",
+  "domain": "lovable.dev",
+  "kind": "ai-lab"
+ },
+ {
+  "company": "Bolt",
+  "domain": "bolt.new",
+  "kind": "ai-lab"
+ },
+ {
+  "company": "Factory",
+  "domain": "factory.ai",
+  "kind": "ai-lab"
+ },
+ {
+  "company": "Warp",
+  "domain": "warp.dev",
+  "kind": "ai-lab"
+ },
+ {
+  "company": "Tabnine",
+  "domain": "tabnine.com",
+  "kind": "ai-lab"
+ },
+ {
+  "company": "Qodo",
+  "domain": "qodo.ai",
+  "kind": "ai-lab"
+ },
+ {
+  "company": "CodeRabbit",
+  "domain": "coderabbit.ai",
+  "kind": "ai-lab"
+ },
+ {
+  "company": "Graphite",
+  "domain": "graphite.dev",
+  "kind": "ai-lab"
+ },
+ {
+  "company": "Greptile",
+  "domain": "greptile.com",
+  "kind": "ai-lab"
+ },
+ {
+  "company": "Mintlify",
+  "domain": "mintlify.com",
+  "kind": "ai-lab"
+ },
+ {
+  "company": "Supabase",
+  "domain": "supabase.com",
+  "kind": "ai-lab"
+ },
+ {
+  "company": "PlanetScale",
+  "domain": "planetscale.com",
+  "kind": "ai-lab"
+ },
+ {
+  "company": "Temporal",
+  "domain": "temporal.io",
+  "kind": "ai-lab"
+ },
+ {
+  "company": "Render",
+  "domain": "render.com",
+  "kind": "ai-lab"
+ },
+ {
+  "company": "Fly.io",
+  "domain": "fly.io",
+  "kind": "ai-lab"
+ },
+ {
+  "company": "Railway",
+  "domain": "railway.com",
+  "kind": "ai-lab"
+ },
+ {
+  "company": "Daytona",
+  "domain": "daytona.io",
+  "kind": "ai-lab"
+ },
+ {
+  "company": "E2B",
+  "domain": "e2b.dev",
+  "kind": "ai-lab"
+ },
+ {
+  "company": "Browserbase",
+  "domain": "browserbase.com",
+  "kind": "ai-lab"
+ },
+ {
+  "company": "Exa",
+  "domain": "exa.ai",
+  "kind": "ai-lab"
+ },
+ {
+  "company": "Tavily",
+  "domain": "tavily.com",
+  "kind": "ai-lab"
+ },
+ {
+  "company": "Parallel Web Systems",
+  "domain": "parallel.ai",
+  "kind": "ai-lab"
+ },
+ {
+  "company": "You.com",
+  "domain": "you.com",
+  "kind": "ai-lab"
+ },
+ {
+  "company": "Sakana AI",
+  "domain": "sakana.ai",
+  "kind": "ai-lab"
+ },
+ {
+  "company": "Inflection AI",
+  "domain": "inflection.ai",
+  "kind": "ai-lab"
+ },
+ {
+  "company": "Midjourney",
+  "domain": "midjourney.com",
+  "kind": "ai-lab"
+ },
+ {
+  "company": "Genspark",
+  "domain": "genspark.ai",
+  "kind": "ai-lab"
+ },
+ {
+  "company": "Manus",
+  "domain": "manus.im",
+  "kind": "ai-lab"
+ },
+ {
+  "company": "OpenEvidence",
+  "domain": "openevidence.com",
+  "kind": "ai-lab"
+ },
+ {
+  "company": "Tempus AI",
+  "domain": "tempus.com",
+  "kind": "ai-lab"
+ },
+ {
+  "company": "Spellbook",
+  "domain": "spellbook.legal",
+  "kind": "ai-lab"
+ },
+ {
+  "company": "EvenUp",
+  "domain": "evenuplaw.com",
+  "kind": "ai-lab"
+ },
+ {
+  "company": "Eudia",
+  "domain": "eudia.com",
+  "kind": "ai-lab"
+ },
+ {
+  "company": "Legora",
+  "domain": "legora.com",
+  "kind": "ai-lab"
+ },
+ {
+  "company": "Rogo",
+  "domain": "rogo.ai",
+  "kind": "ai-lab"
+ },
+ {
+  "company": "Basis",
+  "domain": "getbasis.ai",
+  "kind": "ai-lab"
+ },
+ {
+  "company": "Normal Computing",
+  "domain": "normalcomputing.com",
+  "kind": "ai-lab"
+ },
+ {
+  "company": "Extropic",
+  "domain": "extropic.ai",
+  "kind": "ai-lab"
+ },
+ {
+  "company": "Unconventional AI",
+  "domain": "unconventional.ai",
+  "kind": "ai-lab"
+ },
+ {
+  "company": "Ramp",
+  "domain": "ramp.com",
+  "kind": "startup"
+ },
+ {
+  "company": "Brex",
+  "domain": "brex.com",
+  "kind": "startup"
+ },
+ {
+  "company": "Mercury",
+  "domain": "mercury.com",
+  "kind": "startup"
+ },
+ {
+  "company": "Rippling",
+  "domain": "rippling.com",
+  "kind": "startup"
+ },
+ {
+  "company": "Deel",
+  "domain": "deel.com",
+  "kind": "startup"
+ },
+ {
+  "company": "Gusto",
+  "domain": "gusto.com",
+  "kind": "startup"
+ },
+ {
+  "company": "Retool",
+  "domain": "retool.com",
+  "kind": "startup"
+ },
+ {
+  "company": "Linear",
+  "domain": "linear.app",
+  "kind": "startup"
+ },
+ {
+  "company": "Vanta",
+  "domain": "vanta.com",
+  "kind": "startup"
+ },
+ {
+  "company": "Drata",
+  "domain": "drata.com",
+  "kind": "startup"
+ },
+ {
+  "company": "Wiz",
+  "domain": "wiz.io",
+  "kind": "startup"
+ },
+ {
+  "company": "Snyk",
+  "domain": "snyk.io",
+  "kind": "startup"
+ },
+ {
+  "company": "1Password",
+  "domain": "1password.com",
+  "kind": "startup"
+ },
+ {
+  "company": "Tailscale",
+  "domain": "tailscale.com",
+  "kind": "startup"
+ },
+ {
+  "company": "Cockroach Labs",
+  "domain": "cockroachlabs.com",
+  "kind": "startup"
+ },
+ {
+  "company": "Fivetran",
+  "domain": "fivetran.com",
+  "kind": "startup"
+ },
+ {
+  "company": "dbt Labs",
+  "domain": "getdbt.com",
+  "kind": "startup"
+ },
+ {
+  "company": "Airbyte",
+  "domain": "airbyte.com",
+  "kind": "startup"
+ },
+ {
+  "company": "Starburst",
+  "domain": "starburst.io",
+  "kind": "startup"
+ },
+ {
+  "company": "ClickHouse",
+  "domain": "clickhouse.com",
+  "kind": "startup"
+ },
+ {
+  "company": "SingleStore",
+  "domain": "singlestore.com",
+  "kind": "startup"
+ },
+ {
+  "company": "Redis",
+  "domain": "redis.io",
+  "kind": "startup"
+ },
+ {
+  "company": "Pulumi",
+  "domain": "pulumi.com",
+  "kind": "startup"
+ },
+ {
+  "company": "Sentry",
+  "domain": "sentry.io",
+  "kind": "startup"
+ },
+ {
+  "company": "LaunchDarkly",
+  "domain": "launchdarkly.com",
+  "kind": "startup"
+ },
+ {
+  "company": "PagerDuty",
+  "domain": "pagerduty.com",
+  "kind": "startup"
+ },
+ {
+  "company": "Grafana Labs",
+  "domain": "grafana.com",
+  "kind": "startup"
+ },
+ {
+  "company": "Postman",
+  "domain": "postman.com",
+  "kind": "startup"
+ },
+ {
+  "company": "Zapier",
+  "domain": "zapier.com",
+  "kind": "startup"
+ },
+ {
+  "company": "Webflow",
+  "domain": "webflow.com",
+  "kind": "startup"
+ },
+ {
+  "company": "Miro",
+  "domain": "miro.com",
+  "kind": "startup"
+ },
+ {
+  "company": "Calendly",
+  "domain": "calendly.com",
+  "kind": "startup"
+ },
+ {
+  "company": "Benchling",
+  "domain": "benchling.com",
+  "kind": "startup"
+ },
+ {
+  "company": "Flexport",
+  "domain": "flexport.com",
+  "kind": "startup"
+ },
+ {
+  "company": "Faire",
+  "domain": "faire.com",
+  "kind": "startup"
+ },
+ {
+  "company": "Gopuff",
+  "domain": "gopuff.com",
+  "kind": "startup"
+ },
+ {
+  "company": "Whatnot",
+  "domain": "whatnot.com",
+  "kind": "startup"
+ },
+ {
+  "company": "Verkada",
+  "domain": "verkada.com",
+  "kind": "startup"
+ },
+ {
+  "company": "Flock Safety",
+  "domain": "flocksafety.com",
+  "kind": "startup"
+ },
+ {
+  "company": "Motive",
+  "domain": "gomotive.com",
+  "kind": "startup"
+ },
+ {
+  "company": "Zipline",
+  "domain": "flyzipline.com",
+  "kind": "startup"
+ },
+ {
+  "company": "Kodiak Robotics",
+  "domain": "kodiak.ai",
+  "kind": "startup"
+ },
+ {
+  "company": "Gatik",
+  "domain": "gatik.ai",
+  "kind": "startup"
+ },
+ {
+  "company": "Navan",
+  "domain": "navan.com",
+  "kind": "startup"
+ },
+ {
+  "company": "Gong",
+  "domain": "gong.io",
+  "kind": "startup"
+ },
+ {
+  "company": "Outreach",
+  "domain": "outreach.io",
+  "kind": "startup"
+ },
+ {
+  "company": "Apollo.io",
+  "domain": "apollo.io",
+  "kind": "startup"
+ },
+ {
+  "company": "Clari",
+  "domain": "clari.com",
+  "kind": "startup"
+ },
+ {
+  "company": "Lattice",
+  "domain": "lattice.com",
+  "kind": "startup"
+ },
+ {
+  "company": "Checkr",
+  "domain": "checkr.com",
+  "kind": "startup"
+ },
+ {
+  "company": "Persona",
+  "domain": "withpersona.com",
+  "kind": "startup"
+ },
+ {
+  "company": "Socure",
+  "domain": "socure.com",
+  "kind": "startup"
+ },
+ {
+  "company": "Alloy",
+  "domain": "alloy.com",
+  "kind": "startup"
+ },
+ {
+  "company": "Sardine",
+  "domain": "sardine.ai",
+  "kind": "startup"
+ },
+ {
+  "company": "Modern Treasury",
+  "domain": "moderntreasury.com",
+  "kind": "startup"
+ },
+ {
+  "company": "Column",
+  "domain": "column.com",
+  "kind": "startup"
+ },
+ {
+  "company": "Lithic",
+  "domain": "lithic.com",
+  "kind": "startup"
+ },
+ {
+  "company": "Marqeta",
+  "domain": "marqeta.com",
+  "kind": "startup"
+ },
+ {
+  "company": "Carta",
+  "domain": "carta.com",
+  "kind": "startup"
+ },
+ {
+  "company": "Wealthfront",
+  "domain": "wealthfront.com",
+  "kind": "startup"
+ },
+ {
+  "company": "Betterment",
+  "domain": "betterment.com",
+  "kind": "startup"
+ },
+ {
+  "company": "Upstart",
+  "domain": "upstart.com",
+  "kind": "startup"
+ },
+ {
+  "company": "Opendoor",
+  "domain": "opendoor.com",
+  "kind": "startup"
+ },
+ {
+  "company": "Bilt Rewards",
+  "domain": "biltrewards.com",
+  "kind": "startup"
+ },
+ {
+  "company": "Ironclad",
+  "domain": "ironcladapp.com",
+  "kind": "startup"
+ },
+ {
+  "company": "Clio",
+  "domain": "clio.com",
+  "kind": "startup"
+ },
+ {
+  "company": "Ro",
+  "domain": "ro.co",
+  "kind": "startup"
+ },
+ {
+  "company": "Hims & Hers",
+  "domain": "hims.com",
+  "kind": "startup"
+ },
+ {
+  "company": "Oscar Health",
+  "domain": "hioscar.com",
+  "kind": "startup"
+ },
+ {
+  "company": "Spring Health",
+  "domain": "springhealth.com",
+  "kind": "startup"
+ },
+ {
+  "company": "Headway",
+  "domain": "headway.co",
+  "kind": "startup"
+ },
+ {
+  "company": "Lyra Health",
+  "domain": "lyrahealth.com",
+  "kind": "startup"
+ },
+ {
+  "company": "Cedar",
+  "domain": "cedar.com",
+  "kind": "startup"
+ },
+ {
+  "company": "Komodo Health",
+  "domain": "komodohealth.com",
+  "kind": "startup"
+ },
+ {
+  "company": "Flatiron Health",
+  "domain": "flatiron.com",
+  "kind": "startup"
+ },
+ {
+  "company": "Color Health",
+  "domain": "color.com",
+  "kind": "startup"
+ },
+ {
+  "company": "Verily",
+  "domain": "verily.com",
+  "kind": "startup"
+ },
+ {
+  "company": "Hex",
+  "domain": "hex.tech",
+  "kind": "startup"
+ },
+ {
+  "company": "Amplitude",
+  "domain": "amplitude.com",
+  "kind": "startup"
+ },
+ {
+  "company": "Mixpanel",
+  "domain": "mixpanel.com",
+  "kind": "startup"
+ },
+ {
+  "company": "PostHog",
+  "domain": "posthog.com",
+  "kind": "startup"
+ },
+ {
+  "company": "Braze",
+  "domain": "braze.com",
+  "kind": "startup"
+ },
+ {
+  "company": "Klaviyo",
+  "domain": "klaviyo.com",
+  "kind": "startup"
+ },
+ {
+  "company": "Attentive",
+  "domain": "attentive.com",
+  "kind": "startup"
+ },
+ {
+  "company": "Patreon",
+  "domain": "patreon.com",
+  "kind": "startup"
+ },
+ {
+  "company": "Substack",
+  "domain": "substack.com",
+  "kind": "startup"
+ },
+ {
+  "company": "Strava",
+  "domain": "strava.com",
+  "kind": "startup"
+ },
+ {
+  "company": "Quizlet",
+  "domain": "quizlet.com",
+  "kind": "startup"
+ },
+ {
+  "company": "Khan Academy",
+  "domain": "khanacademy.org",
+  "kind": "startup"
+ },
+ {
+  "company": "Brilliant",
+  "domain": "brilliant.org",
+  "kind": "startup"
+ },
+ {
+  "company": "Niantic",
+  "domain": "nianticlabs.com",
+  "kind": "startup"
+ },
+ {
+  "company": "Scopely",
+  "domain": "scopely.com",
+  "kind": "startup"
+ },
+ {
+  "company": "Chainalysis",
+  "domain": "chainalysis.com",
+  "kind": "startup"
+ },
+ {
+  "company": "Fireblocks",
+  "domain": "fireblocks.com",
+  "kind": "startup"
+ },
+ {
+  "company": "Circle",
+  "domain": "circle.com",
+  "kind": "startup"
+ },
+ {
+  "company": "Kraken",
+  "domain": "kraken.com",
+  "kind": "startup"
+ },
+ {
+  "company": "Gemini",
+  "domain": "gemini.com",
+  "kind": "startup"
+ },
+ {
+  "company": "Ripple",
+  "domain": "ripple.com",
+  "kind": "startup"
+ },
+ {
+  "company": "Alchemy",
+  "domain": "alchemy.com",
+  "kind": "startup"
+ },
+ {
+  "company": "Uniswap Labs",
+  "domain": "uniswap.org",
+  "kind": "startup"
+ },
+ {
+  "company": "OpenSea",
+  "domain": "opensea.io",
+  "kind": "startup"
+ },
+ {
+  "company": "Anchorage Digital",
+  "domain": "anchorage.com",
+  "kind": "startup"
+ },
+ {
+  "company": "Paxos",
+  "domain": "paxos.com",
+  "kind": "startup"
+ },
+ {
+  "company": "Polymarket",
+  "domain": "polymarket.com",
+  "kind": "startup"
+ },
+ {
+  "company": "Kalshi",
+  "domain": "kalshi.com",
+  "kind": "startup"
+ },
+ {
+  "company": "Public.com",
+  "domain": "public.com",
+  "kind": "startup"
+ },
+ {
+  "company": "Addepar",
+  "domain": "addepar.com",
+  "kind": "startup"
+ },
+ {
+  "company": "Arcadia",
+  "domain": "arcadia.com",
+  "kind": "startup"
+ },
+ {
+  "company": "Watershed",
+  "domain": "watershed.com",
+  "kind": "startup"
+ },
+ {
+  "company": "Span",
+  "domain": "span.io",
+  "kind": "startup"
+ },
+ {
+  "company": "Redwood Materials",
+  "domain": "redwoodmaterials.com",
+  "kind": "startup"
+ },
+ {
+  "company": "Commonwealth Fusion Systems",
+  "domain": "cfs.energy",
+  "kind": "startup"
+ },
+ {
+  "company": "Helion",
+  "domain": "helionenergy.com",
+  "kind": "startup"
+ },
+ {
+  "company": "Form Energy",
+  "domain": "formenergy.com",
+  "kind": "startup"
+ },
+ {
+  "company": "Rad AI",
+  "domain": "radai.com",
+  "kind": "startup"
+ },
+ {
+  "company": "Glide",
+  "domain": "glideapps.com",
+  "kind": "startup"
+ },
+ {
+  "company": "Bubble",
+  "domain": "bubble.io",
+  "kind": "startup"
+ },
+ {
+  "company": "Framer",
+  "domain": "framer.com",
+  "kind": "startup"
+ },
+ {
+  "company": "Pitch",
+  "domain": "pitch.com",
+  "kind": "startup"
+ },
+ {
+  "company": "Coda",
+  "domain": "coda.io",
+  "kind": "startup"
+ },
+ {
+  "company": "ClickUp",
+  "domain": "clickup.com",
+  "kind": "startup"
+ },
+ {
+  "company": "Monday.com",
+  "domain": "monday.com",
+  "kind": "startup"
+ },
+ {
+  "company": "Smartsheet",
+  "domain": "smartsheet.com",
+  "kind": "startup"
+ },
+ {
+  "company": "Zip",
+  "domain": "ziphq.com",
+  "kind": "startup"
+ },
+ {
+  "company": "Ashby",
+  "domain": "ashbyhq.com",
+  "kind": "startup"
+ },
+ {
+  "company": "Greenhouse Software",
+  "domain": "greenhouse.com",
+  "kind": "startup"
+ },
+ {
+  "company": "Lever",
+  "domain": "lever.co",
+  "kind": "startup"
+ },
+ {
+  "company": "Workrise",
+  "domain": "workrise.com",
+  "kind": "startup"
+ },
+ {
+  "company": "ServiceTitan",
+  "domain": "servicetitan.com",
+  "kind": "startup"
+ },
+ {
+  "company": "Procore",
+  "domain": "procore.com",
+  "kind": "startup"
+ },
+ {
+  "company": "Nubank",
+  "domain": "nubank.com.br",
+  "kind": "startup"
+ },
+ {
+  "company": "Dave",
+  "domain": "dave.com",
+  "kind": "startup"
+ },
+ {
+  "company": "MoneyLion",
+  "domain": "moneylion.com",
+  "kind": "startup"
+ },
+ {
+  "company": "Current",
+  "domain": "current.com",
+  "kind": "startup"
+ },
+ {
+  "company": "Varo",
+  "domain": "varomoney.com",
+  "kind": "startup"
+ },
+ {
+  "company": "Instabase",
+  "domain": "instabase.com",
+  "kind": "startup"
+ },
+ {
+  "company": "Sigma Computing",
+  "domain": "sigmacomputing.com",
+  "kind": "startup"
+ },
+ {
+  "company": "Hightouch",
+  "domain": "hightouch.com",
+  "kind": "startup"
+ },
+ {
+  "company": "Monte Carlo",
+  "domain": "montecarlo.ai",
+  "kind": "startup"
+ },
+ {
+  "company": "Astronomer",
+  "domain": "astronomer.io",
+  "kind": "startup"
+ },
+ {
+  "company": "Prefect",
+  "domain": "prefect.io",
+  "kind": "startup"
+ },
+ {
+  "company": "Dagster Labs",
+  "domain": "dagster.io",
+  "kind": "startup"
+ },
+ {
+  "company": "MotherDuck",
+  "domain": "motherduck.com",
+  "kind": "startup"
+ },
+ {
+  "company": "Materialize",
+  "domain": "materialize.com",
+  "kind": "startup"
+ },
+ {
+  "company": "Zilliz",
+  "domain": "zilliz.com",
+  "kind": "startup"
+ },
+ {
+  "company": "Qdrant",
+  "domain": "qdrant.tech",
+  "kind": "startup"
+ },
+ {
+  "company": "Vectara",
+  "domain": "vectara.com",
+  "kind": "startup"
+ },
+ {
+  "company": "Unstructured",
+  "domain": "unstructured.io",
+  "kind": "startup"
+ },
+ {
+  "company": "Firecrawl",
+  "domain": "firecrawl.dev",
+  "kind": "startup"
+ },
+ {
+  "company": "Resend",
+  "domain": "resend.com",
+  "kind": "startup"
+ },
+ {
+  "company": "Clerk",
+  "domain": "clerk.com",
+  "kind": "startup"
+ },
+ {
+  "company": "WorkOS",
+  "domain": "workos.com",
+  "kind": "startup"
+ },
+ {
+  "company": "Netlify",
+  "domain": "netlify.com",
+  "kind": "startup"
+ },
+ {
+  "company": "Cloudinary",
+  "domain": "cloudinary.com",
+  "kind": "startup"
+ },
+ {
+  "company": "Mux",
+  "domain": "mux.com",
+  "kind": "startup"
+ },
+ {
+  "company": "LiveKit",
+  "domain": "livekit.io",
+  "kind": "startup"
+ },
+ {
+  "company": "Agora",
+  "domain": "agora.io",
+  "kind": "startup"
+ },
+ {
+  "company": "Daily",
+  "domain": "daily.co",
+  "kind": "startup"
+ },
+ {
+  "company": "Sendbird",
+  "domain": "sendbird.com",
+  "kind": "startup"
+ },
+ {
+  "company": "Stream",
+  "domain": "getstream.io",
+  "kind": "startup"
+ },
+ {
+  "company": "Algolia",
+  "domain": "algolia.com",
+  "kind": "startup"
+ },
+ {
+  "company": "Contentful",
+  "domain": "contentful.com",
+  "kind": "startup"
+ },
+ {
+  "company": "Sanity",
+  "domain": "sanity.io",
+  "kind": "startup"
+ },
+ {
+  "company": "Storyblok",
+  "domain": "storyblok.com",
+  "kind": "startup"
+ },
+ {
+  "company": "Shippo",
+  "domain": "goshippo.com",
+  "kind": "startup"
+ },
+ {
+  "company": "EasyPost",
+  "domain": "easypost.com",
+  "kind": "startup"
+ },
+ {
+  "company": "Rocket Money",
+  "domain": "rocketmoney.com",
+  "kind": "startup"
+ }
+]

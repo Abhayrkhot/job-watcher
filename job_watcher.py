@@ -67,7 +67,7 @@ FILTER_NO_SPONSORSHIP = os.environ.get("JOB_WATCHER_KEEP_NO_SPONSORSHIP") != "1"
 SUPPORTED_PROVIDERS = {
     "ashby", "greenhouse", "lever", "lever-eu", "recruitee", "smartrecruiters",
     "workable", "workday", "oracle", "bamboohr", "rippling", "jobvite", "jazzhr",
-    "amazon", "google", "apple", "meta", "eightfold", "icims", "ukg",
+    "amazon", "google", "apple", "meta", "eightfold", "icims", "ukg", "jibe",
 }
 # --- Role filter --------------------------------------------------------------
 # Recall first: accept anything in the software / data / ML area and reject only
@@ -1551,14 +1551,16 @@ class DetailPlan:
             return
         self.fresh.append((job_id, payload))
 
-    def details(self, fetch_one) -> list[dict]:
+    def details(self, fetch_one, limit: int | None = None) -> list[dict]:
         jobs = []
-        for job_id, payload in self.fresh[:MAX_DETAIL_FETCHES_PER_BOARD]:
+        for job_id, payload in self.fresh[:limit or MAX_DETAIL_FETCHES_PER_BOARD]:
             try:
                 job = fetch_one(job_id, payload)
             except Exception as exc:
                 print(f"Detail fetch failed board={self.board['provider']}:{self.board['slug']} "
                       f"id={job_id} error={exc}", file=sys.stderr)
+                if isinstance(exc, urllib.error.HTTPError) and exc.code == 429:
+                    break  # the site asked us to slow down: the rest wait for the next run
                 continue  # left unhandled, so it is retried next run
             self.handled.append(job_id)
             if job:
@@ -1923,6 +1925,15 @@ META_SITEMAP_URL = "https://www.metacareers.com/jobs/sitemap.xml"
 META_JOB_URL = "https://www.metacareers.com/profile/job_details/{id}/"
 EIGHTFOLD_PAGE_SIZE = 10
 EIGHTFOLD_MAX_PAGES = 5
+# Microsoft's site answers 429 to a burst from one network (every request on
+# 2026-11-27; on 2026-12-03 the second of two requests a few seconds apart), and reads
+# normally a minute later. So it gets one request every 15 s, the newest page of US jobs
+# per poll and two job descriptions; descriptions left over are read on the next run.
+EIGHTFOLD_SITE_LIMITS = {
+    "apply.careers.microsoft.com": {"spacing": 15.0, "pages": 1, "details": 2},
+}
+_eightfold_lock = threading.Lock()
+_eightfold_next_slot: dict[str, float] = {}
 APPLE_HYDRATION_RE = re.compile(r"window\.__staticRouterHydrationData\s*=\s*JSON\.parse\((\".*?\")\);", re.S)
 META_JOB_ID_RE = re.compile(r"/job_details/(\d+)/")
 FRACTIONAL_SECONDS_RE = re.compile(r"(\.\d{6})\d+")
@@ -2120,20 +2131,46 @@ def fetch_meta_board(board: dict, now: int) -> list[dict]:
     return plan.details(one)
 
 
+def eightfold_fetch(host: str, url: str) -> object:
+    """fetch_json, spaced per site for the sites in EIGHTFOLD_SITE_LIMITS."""
+    spacing = EIGHTFOLD_SITE_LIMITS.get(host, {}).get("spacing", 0.0)
+    if spacing:
+        with _eightfold_lock:
+            current = time.monotonic()
+            start = max(current, _eightfold_next_slot.get(host, 0.0))
+            _eightfold_next_slot[host] = start + spacing
+        if start > current:
+            time.sleep(start - current)
+    return fetch_json(url)
+
+
 def fetch_eightfold_board(board: dict, now: int) -> list[dict]:
-    """Eightfold's PCSX careers sites (Qualcomm). The slug is "<careers host>/<domain>"."""
+    """Eightfold careers sites. The slug is "<careers host>/<domain>". Most sites
+    (Qualcomm, Microsoft, Lam Research, Ford, John Deere) serve the PCSX search API and
+    need one call per job for its description; a board marked "api": "v2" (Netflix)
+    serves the older apply/v2 list, which carries each description."""
     host, domain = str(board["slug"]).split("/", 1)
+    limits = EIGHTFOLD_SITE_LIMITS.get(host, {})
+    v2 = board.get("api") == "v2"
     api = f"https://{host}/api/pcsx"
     plan = DetailPlan(board)
-    for page in range(EIGHTFOLD_MAX_PAGES):
-        payload = fetch_json(
-            f"{api}/search?domain={urllib.parse.quote(domain)}&query=&location=United%20States"
-            f"&start={page * EIGHTFOLD_PAGE_SIZE}&sort_by=timestamp"
-        )
-        positions = (payload.get("data") or {}).get("positions") or []
+    for page in range(limits.get("pages", EIGHTFOLD_MAX_PAGES)):
+        start = page * EIGHTFOLD_PAGE_SIZE
+        if v2:
+            payload = eightfold_fetch(host, (
+                f"https://{host}/api/apply/v2/jobs?domain={urllib.parse.quote(domain)}"
+                f"&start={start}&num={EIGHTFOLD_PAGE_SIZE}&location=United%20States&sort_by=timestamp"
+            ))
+            positions = payload.get("positions") or []
+        else:
+            payload = eightfold_fetch(host, (
+                f"{api}/search?domain={urllib.parse.quote(domain)}&query=&location=United%20States"
+                f"&start={start}&sort_by=timestamp"
+            ))
+            positions = (payload.get("data") or {}).get("positions") or []
         stamps = []
         for item in positions:
-            stamp = parse_job_datetime(item.get("postedTs") or item.get("creationTs"))
+            stamp = parse_job_datetime(item.get("t_create") if v2 else item.get("postedTs") or item.get("creationTs"))
             stamps.append(stamp)
             plan.consider(item.get("id"), item.get("name"), is_fresh(stamp, now), {**item, "_stamp": stamp},
                           just_posted=in_alert_window(stamp, now))
@@ -2142,15 +2179,25 @@ def fetch_eightfold_board(board: dict, now: int) -> list[dict]:
             break
 
     def one(job_id, item):
-        detail = fetch_json(
+        stamp = item.get("_stamp")
+        if v2:
+            locations = [str(value) for value in item.get("locations") or [item.get("location")] if value]
+            if any(value.endswith("United States of America") for value in locations):
+                locations.append("United States")
+            return with_posting(direct_job(
+                board, job_id, str(item.get("name") or ""), locations,
+                str(item.get("canonicalPositionUrl") or f"https://{host}/careers/job/{job_id}"),
+                plain_text(str(item.get("job_description") or "")),
+                None,
+            ), iso_day(stamp) if stamp else None, now)
+        detail = eightfold_fetch(host, (
             f"{api}/position_details?position_id={urllib.parse.quote(job_id)}"
             f"&domain={urllib.parse.quote(domain)}&hl=en"
-        ).get("data") or {}
+        )).get("data") or {}
         locations = [str(value) for value in detail.get("locations") or item.get("locations") or []]
         if any(str(value).endswith((", US", "United States of America")) for value in
                (detail.get("standardizedLocations") or []) + locations):
             locations.append("United States")
-        stamp = item.get("_stamp")
         return with_posting(direct_job(
             board, job_id, str(detail.get("name") or item.get("name") or ""), locations,
             str(detail.get("publicUrl") or f"https://{host}{item.get('positionUrl') or ''}"),
@@ -2158,7 +2205,42 @@ def fetch_eightfold_board(board: dict, now: int) -> list[dict]:
             None,
         ), iso_day(stamp) if stamp else None, now)
 
-    return plan.details(one)
+    return plan.details(one, limits.get("details"))
+
+
+# --- Jibe careers sites ------------------------------------------------------------
+# Enabled on 2026-12-03 by the owner's decision (see SOURCE_POLICY.md). AMD, Rivian,
+# GitHub, Garmin, DocuSign and Costco keep their jobs in iCIMS but show them on a Jibe careers
+# site, whose iCIMS portal lists nothing. The site's own search API lists US jobs
+# newest first with the full description, so a poll is one request.
+JIBE_PAGE_SIZE = 100
+
+
+def fetch_jibe_board(board: dict, now: int) -> list[dict]:
+    """A Jibe careers site. The slug is the site's host (careers.amd.com)."""
+    host = str(board["slug"])
+    payload = fetch_json(
+        f"https://{host}/api/jobs?page=1&limit={JIBE_PAGE_SIZE}&sortBy=posted_date"
+        "&descending=true&location=United%20States", board=board,
+    )
+    jobs = []
+    for entry in payload.get("jobs") or []:
+        item = entry.get("data") or {}
+        posted = item.get("posted_date") or item.get("create_date")
+        if not source_timestamp_is_recent(posted, now):
+            continue
+        locations = [item.get("full_location"), item.get("location_name")]
+        if item.get("country_code") == "US":
+            locations.append("United States")
+        job_id = str(item.get("req_id") or item.get("slug") or "")
+        jobs.append(direct_job(
+            board, job_id, str(item.get("title") or ""), [str(value) for value in locations if value],
+            f"https://{host}/jobs/{item.get('slug') or job_id}",
+            "\n".join(plain_text(str(item.get(key) or ""))
+                      for key in ("description", "responsibilities", "qualifications")).strip(),
+            posted,
+        ))
+    return jobs
 
 
 # --- iCIMS and UKG -------------------------------------------------------------------
@@ -2314,6 +2396,7 @@ CAREER_SITE_FETCHERS = {
     "apple": fetch_apple_board,
     "meta": fetch_meta_board,
     "eightfold": fetch_eightfold_board,
+    "jibe": fetch_jibe_board,
     "greenhouse": fetch_greenhouse_board,
     "smartrecruiters": fetch_smartrecruiters_board,
     "workday": fetch_workday_board,
@@ -2404,6 +2487,23 @@ BIG_TECH_HOSTS = {
     "metacareers.com": {"provider": "meta", "slug": "meta", "company": "Meta"},
     "careers.qualcomm.com": {"provider": "eightfold", "slug": "careers.qualcomm.com/qualcomm.com",
                              "company": "Qualcomm"},
+    "apply.careers.microsoft.com": {"provider": "eightfold", "slug": "apply.careers.microsoft.com/microsoft.com",
+                                    "company": "Microsoft"},
+    "jobs.careers.microsoft.com": {"provider": "eightfold", "slug": "apply.careers.microsoft.com/microsoft.com",
+                                   "company": "Microsoft"},
+    "explore.jobs.netflix.net": {"provider": "eightfold", "slug": "explore.jobs.netflix.net/netflix.com",
+                                 "company": "Netflix", "api": "v2"},
+    "careers.lamresearch.com": {"provider": "eightfold", "slug": "careers.lamresearch.com/lamresearch.com",
+                                "company": "Lam Research"},
+    "jobs.ford.com": {"provider": "eightfold", "slug": "jobs.ford.com/ford.com", "company": "Ford"},
+    "careers.deere.com": {"provider": "eightfold", "slug": "careers.deere.com/johndeere.com",
+                          "company": "John Deere"},
+    "careers.amd.com": {"provider": "jibe", "slug": "careers.amd.com", "company": "AMD"},
+    "careers.rivian.com": {"provider": "jibe", "slug": "careers.rivian.com", "company": "Rivian"},
+    "www.github.careers": {"provider": "jibe", "slug": "www.github.careers", "company": "GitHub"},
+    "careers.garmin.com": {"provider": "jibe", "slug": "careers.garmin.com", "company": "Garmin"},
+    "careers.docusign.com": {"provider": "jibe", "slug": "careers.docusign.com", "company": "DocuSign"},
+    "careers.costco.com": {"provider": "jibe", "slug": "careers.costco.com", "company": "Costco"},
 }
 
 
@@ -3062,6 +3162,92 @@ def fetch_jobright(
     # no silent first run.
     connection.execute("INSERT OR IGNORE INTO initialized_boards(board_key) VALUES ('aggregator:jobright')")
     return [("jobright", jobs)]
+
+
+# --- VC portfolio job boards (board discovery) ---------------------------------------
+# Enabled on 2026-12-03 by the owner's decision (see SOURCE_POLICY.md): the watcher has
+# to know the startups and AI labs that never appear on Simplify's lists. Venture firms
+# run public job boards for their portfolio companies on Getro, and most of their links
+# point at the company's own Greenhouse, Ashby, Lever or Workday board. The boards are
+# read for entry-level US software and data jobs only to learn those company boards,
+# which join the registry like Simplify's; Getro's own listings are never alerted.
+GETRO_NETWORKS = {
+    "accel": 8672, "general-catalyst": 222, "khosla": 257, "insight": 246, "thrive": 2105,
+    "menlo": 767, "ggv": 764, "8vc": 1005, "nfx": 307,
+}
+GETRO_SEARCH_URL = "https://api.getro.com/api/v2/collections/{network}/search/jobs"
+GETRO_FILTERS = {
+    "searchable_locations": ["United States"], "seniority": ["entry_level", "associate"],
+    "job_functions": ["Software Engineering", "Data Science", "IT"],
+}
+GETRO_INTERVAL_SECONDS = 3 * 60 * 60
+GETRO_MAX_PAGES = 15
+GETRO_MAX_AGE_SECONDS = 14 * 24 * 60 * 60
+
+
+def getro_jobs(network: int, now: int) -> list[dict]:
+    """The network's entry-level US software and data jobs, newest first, back to two
+    weeks (20 a page, at most GETRO_MAX_PAGES pages)."""
+    found = []
+    for page in range(GETRO_MAX_PAGES):
+        payload = fetch_json(GETRO_SEARCH_URL.format(network=network), json.dumps({
+            "hitsPerPage": 20, "page": page, "filters": GETRO_FILTERS, "query": "",
+        }).encode())
+        jobs = (payload.get("results") or {}).get("jobs") or []
+        found += jobs
+        stamps = [parse_job_datetime(job.get("created_at")) for job in jobs]
+        if len(jobs) < 20 or all(stamp is not None and now - stamp > GETRO_MAX_AGE_SECONDS for stamp in stamps):
+            break
+    return found
+
+
+def getro_boards(jobs: list[dict], known_keys: set[str], source: str) -> list[dict]:
+    """New registry boards named by the jobs' links."""
+    found = []
+    for job in jobs:
+        company = str((job.get("organization") or {}).get("name") or "").strip()
+        if not company or normalize_company(company) in EXCLUDED_COMPANIES:
+            continue
+        board = board_from_url(str(job.get("url") or ""), company)
+        if not board or board["provider"] not in SUPPORTED_PROVIDERS:
+            continue
+        key = registry_key(board)
+        if key not in known_keys:
+            known_keys.add(key)
+            found.append({**board, "source": source})
+    return found
+
+
+def fetch_getro(
+    connection: sqlite3.Connection, boards: list[dict], now: int, registry_path: Path
+) -> None:
+    last_checks = dict(connection.execute("SELECT source, last_checked FROM source_checks"))
+    known = {registry_key(board) for board in boards}
+    known |= {str(board["migrated_from"]).lower() for board in boards if board.get("migrated_from")}
+    known |= load_board_denylist()
+    new_boards: list[dict] = []
+    for name, network in GETRO_NETWORKS.items():
+        source = f"getro-{name}"
+        if now - int(last_checks.get(source, 0)) < GETRO_INTERVAL_SECONDS:
+            continue
+        try:
+            new_boards += getro_boards(getro_jobs(network, now), known, source)
+        except Exception as exc:
+            print(f"Getro board failed ({name}): {exc}", file=sys.stderr)
+        finally:
+            connection.execute(
+                "INSERT INTO source_checks(source, last_checked) VALUES (?, ?) "
+                "ON CONFLICT(source) DO UPDATE SET last_checked=excluded.last_checked",
+                (source, now),
+            )
+    if new_boards:
+        source_path = registry_path if registry_path.exists() else BOOTSTRAP_BOARDS_PATH
+        current = json.loads(source_path.read_text()) if source_path.exists() else []
+        write_registry(current + new_boards, registry_path)
+        counts = Counter(board["provider"] for board in new_boards)
+        print(f"Getro: added {len(new_boards)} portfolio boards: " + ", ".join(
+            f"{provider} {count}" for provider, count in counts.most_common()
+        ))
 
 
 def fetch_text(url: str) -> str:
@@ -4342,6 +4528,7 @@ def main() -> int:
             aggregator_results = fetch_due_aggregators(connection, checked_at)
             aggregator_results += fetch_simplify(connection, boards, checked_at, BOARDS_PATH)
             aggregator_results += fetch_jobright(connection, boards, checked_at, BOARDS_PATH)
+            fetch_getro(connection, load_boards(), checked_at, BOARDS_PATH)
             feed_results, failed_feeds = fetch_due_feeds(connection, feeds, checked_at)
         candidates = []
         initialized_count = 0

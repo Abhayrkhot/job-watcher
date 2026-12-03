@@ -85,8 +85,31 @@ early-career search page, whose job data is embedded in the HTML), Apple (the
 newest US postings from the search page, then the job page for new IDs whose title
 passes), Meta (the public job sitemap for new IDs, then each new job page's
 schema.org `JobPosting`), and Qualcomm (the Eightfold search API its careers site
-calls). Microsoft's careers API answers 429 to an honest client, so it is not read.
-Their first poll is a baseline like any other board's.
+calls). The same Eightfold reader covers Microsoft, Lam Research, Ford, and John
+Deere, and Netflix through Eightfold's older list API, which carries each
+description. Microsoft's site answers 429 to a burst, so it is read one request
+every 15 seconds: the newest page of US jobs and two descriptions a poll, the rest on
+the next run. AMD, Rivian, GitHub, Garmin, DocuSign, and Costco show their iCIMS
+jobs on a Jibe careers site, whose search API lists US jobs newest first with full
+descriptions (one request a poll). Their first poll is a baseline like any other
+board's.
+
+### Watchlist
+
+`bootstrap/watchlist.json` names about 500 companies the watcher must cover: big
+tech (FAANG and the rest of the big software, chip, fintech, and platform
+employers), AI labs and AI startups, and well-known startups. `python3
+tools/watchlist.py` prints how many of each kind have a board in the registry and
+who is missing; `tools/watchlist.py find --add` looks up boards for the missing ones
+(the company's careers pages, its Jibe site, then its name on Greenhouse, Ashby, and
+Lever, accepted only when the board's own name or website is the company's) and adds
+the verified ones. Add a company to the watchlist and run it again.
+
+VC portfolio job boards on Getro (Accel, General Catalyst, Khosla, Insight, Thrive,
+Menlo, GGV, 8VC, NFX) are read every three hours for entry-level US software and data
+jobs from the past two weeks. They are used only to find startups' own boards
+(Greenhouse, Ashby, Lever, Workday, and the rest), which join the registry and are
+polled from then on; Getro's listings are never mailed.
 
 iCIMS and UKG (UltiPro) boards are read too, and are harvested from Simplify and
 found by Jobright discovery like the others. iCIMS has no JSON, so the portal's search
