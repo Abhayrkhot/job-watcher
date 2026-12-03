@@ -3208,5 +3208,495 @@
   "company": "Charge Robotics",
   "domain": "chargerobotics.com",
   "kind": "small-lab"
+ },
+ {
+  "company": "Ndea",
+  "domain": "ndea.com",
+  "kind": "small-lab"
+ },
+ {
+  "company": "Morph Labs",
+  "domain": "morph.so",
+  "kind": "small-lab"
+ },
+ {
+  "company": "Mechanize",
+  "domain": "mechanize.work",
+  "kind": "small-lab"
+ },
+ {
+  "company": "Tessl",
+  "domain": "tessl.io",
+  "kind": "small-lab"
+ },
+ {
+  "company": "Symbolica",
+  "domain": "symbolica.ai",
+  "kind": "small-lab"
+ },
+ {
+  "company": "AI21 Labs",
+  "domain": "ai21.com",
+  "kind": "small-lab"
+ },
+ {
+  "company": "Guide Labs",
+  "domain": "guidelabs.ai",
+  "kind": "small-lab"
+ },
+ {
+  "company": "Elicit",
+  "domain": "elicit.com",
+  "kind": "small-lab"
+ },
+ {
+  "company": "Gray Swan AI",
+  "domain": "grayswan.ai",
+  "kind": "small-lab"
+ },
+ {
+  "company": "Irregular",
+  "domain": "irregular.com",
+  "kind": "small-lab"
+ },
+ {
+  "company": "Arc Institute",
+  "domain": "arcinstitute.org",
+  "kind": "small-lab"
+ },
+ {
+  "company": "FutureHouse",
+  "domain": "futurehouse.org",
+  "kind": "small-lab"
+ },
+ {
+  "company": "Edison Scientific",
+  "domain": "edisonscientific.com",
+  "kind": "small-lab"
+ },
+ {
+  "company": "Latent Labs",
+  "domain": "latentlabs.com",
+  "kind": "small-lab"
+ },
+ {
+  "company": "Profluent",
+  "domain": "profluent.bio",
+  "kind": "small-lab"
+ },
+ {
+  "company": "Radical AI",
+  "domain": "radical-ai.com",
+  "kind": "small-lab"
+ },
+ {
+  "company": "Orbital Materials",
+  "domain": "orbitalmaterials.com",
+  "kind": "small-lab"
+ },
+ {
+  "company": "Rowan",
+  "domain": "rowansci.com",
+  "kind": "small-lab"
+ },
+ {
+  "company": "Math Inc",
+  "domain": "math.inc",
+  "kind": "small-lab"
+ },
+ {
+  "company": "Tahoe Therapeutics",
+  "domain": "tahoebio.ai",
+  "kind": "small-lab"
+ },
+ {
+  "company": "Noetik",
+  "domain": "noetik.ai",
+  "kind": "small-lab"
+ },
+ {
+  "company": "Genesis Molecular AI",
+  "domain": "genesistherapeutics.ai",
+  "kind": "small-lab"
+ },
+ {
+  "company": "Iambic Therapeutics",
+  "domain": "iambic.ai",
+  "kind": "small-lab"
+ },
+ {
+  "company": "Atomic AI",
+  "domain": "atomic.ai",
+  "kind": "small-lab"
+ },
+ {
+  "company": "Terray Therapeutics",
+  "domain": "terraytx.com",
+  "kind": "small-lab"
+ },
+ {
+  "company": "Induced AI",
+  "domain": "induced.ai",
+  "kind": "small-lab"
+ },
+ {
+  "company": "Skyvern",
+  "domain": "skyvern.com",
+  "kind": "small-lab"
+ },
+ {
+  "company": "MultiOn",
+  "domain": "multion.ai",
+  "kind": "small-lab"
+ },
+ {
+  "company": "Simular",
+  "domain": "simular.ai",
+  "kind": "small-lab"
+ },
+ {
+  "company": "Orby AI",
+  "domain": "orby.ai",
+  "kind": "small-lab"
+ },
+ {
+  "company": "Coframe",
+  "domain": "coframe.com",
+  "kind": "small-lab"
+ },
+ {
+  "company": "Relace",
+  "domain": "relace.ai",
+  "kind": "small-lab"
+ },
+ {
+  "company": "Morph",
+  "domain": "morphllm.com",
+  "kind": "small-lab"
+ },
+ {
+  "company": "Tusk",
+  "domain": "usetusk.ai",
+  "kind": "small-lab"
+ },
+ {
+  "company": "Roo Code",
+  "domain": "roocode.com",
+  "kind": "small-lab"
+ },
+ {
+  "company": "Oumi",
+  "domain": "oumi.ai",
+  "kind": "small-lab"
+ },
+ {
+  "company": "Comet",
+  "domain": "comet.com",
+  "kind": "small-lab"
+ },
+ {
+  "company": "ClearML",
+  "domain": "clear.ml",
+  "kind": "small-lab"
+ },
+ {
+  "company": "Cleanlab",
+  "domain": "cleanlab.ai",
+  "kind": "small-lab"
+ },
+ {
+  "company": "Fiddler AI",
+  "domain": "fiddler.ai",
+  "kind": "small-lab"
+ },
+ {
+  "company": "Confident AI",
+  "domain": "confident-ai.com",
+  "kind": "small-lab"
+ },
+ {
+  "company": "Vellum",
+  "domain": "vellum.ai",
+  "kind": "small-lab"
+ },
+ {
+  "company": "PromptLayer",
+  "domain": "promptlayer.com",
+  "kind": "small-lab"
+ },
+ {
+  "company": "Koyeb",
+  "domain": "koyeb.com",
+  "kind": "small-lab"
+ },
+ {
+  "company": "Northflank",
+  "domain": "northflank.com",
+  "kind": "small-lab"
+ },
+ {
+  "company": "Shadeform",
+  "domain": "shadeform.ai",
+  "kind": "small-lab"
+ },
+ {
+  "company": "Oxmiq Labs",
+  "domain": "oxmiq.ai",
+  "kind": "small-lab"
+ },
+ {
+  "company": "Ventana Micro Systems",
+  "domain": "ventanamicro.com",
+  "kind": "small-lab"
+ },
+ {
+  "company": "Eliyan",
+  "domain": "eliyan.com",
+  "kind": "small-lab"
+ },
+ {
+  "company": "Cornelis Networks",
+  "domain": "cornelisnetworks.com",
+  "kind": "small-lab"
+ },
+ {
+  "company": "Xscape Photonics",
+  "domain": "xscapephotonics.com",
+  "kind": "small-lab"
+ },
+ {
+  "company": "Mythic",
+  "domain": "mythic-ai.com",
+  "kind": "small-lab"
+ },
+ {
+  "company": "Sagence AI",
+  "domain": "sagence-ai.com",
+  "kind": "small-lab"
+ },
+ {
+  "company": "NeuReality",
+  "domain": "neureality.ai",
+  "kind": "small-lab"
+ },
+ {
+  "company": "Dexterity",
+  "domain": "dexterity.ai",
+  "kind": "small-lab"
+ },
+ {
+  "company": "Viam",
+  "domain": "viam.com",
+  "kind": "small-lab"
+ },
+ {
+  "company": "Formic",
+  "domain": "formic.co",
+  "kind": "small-lab"
+ },
+ {
+  "company": "Standard Bots",
+  "domain": "standardbots.com",
+  "kind": "small-lab"
+ },
+ {
+  "company": "Machina Labs",
+  "domain": "machinalabs.ai",
+  "kind": "small-lab"
+ },
+ {
+  "company": "Path Robotics",
+  "domain": "path-robotics.com",
+  "kind": "small-lab"
+ },
+ {
+  "company": "Carbon Robotics",
+  "domain": "carbonrobotics.com",
+  "kind": "small-lab"
+ },
+ {
+  "company": "Nimble Robotics",
+  "domain": "nimble.ai",
+  "kind": "small-lab"
+ },
+ {
+  "company": "Pickle Robot",
+  "domain": "picklerobot.com",
+  "kind": "small-lab"
+ },
+ {
+  "company": "Ambi Robotics",
+  "domain": "ambirobotics.com",
+  "kind": "small-lab"
+ },
+ {
+  "company": "Diligent Robotics",
+  "domain": "diligentrobots.com",
+  "kind": "small-lab"
+ },
+ {
+  "company": "Persona AI",
+  "domain": "personainc.ai",
+  "kind": "small-lab"
+ },
+ {
+  "company": "Reflex Robotics",
+  "domain": "reflexrobotics.com",
+  "kind": "small-lab"
+ },
+ {
+  "company": "Tutor Intelligence",
+  "domain": "tutorintelligence.com",
+  "kind": "small-lab"
+ },
+ {
+  "company": "Zep",
+  "domain": "getzep.com",
+  "kind": "small-lab"
+ },
+ {
+  "company": "Anchor Browser",
+  "domain": "anchorbrowser.io",
+  "kind": "small-lab"
+ },
+ {
+  "company": "Kernel",
+  "domain": "onkernel.com",
+  "kind": "small-lab"
+ },
+ {
+  "company": "Smithery",
+  "domain": "smithery.ai",
+  "kind": "small-lab"
+ },
+ {
+  "company": "Stainless",
+  "domain": "stainless.com",
+  "kind": "small-lab"
+ },
+ {
+  "company": "Speakeasy",
+  "domain": "speakeasy.com",
+  "kind": "small-lab"
+ },
+ {
+  "company": "Fern",
+  "domain": "buildwithfern.com",
+  "kind": "small-lab"
+ },
+ {
+  "company": "Restate",
+  "domain": "restate.dev",
+  "kind": "small-lab"
+ },
+ {
+  "company": "DBOS",
+  "domain": "dbos.dev",
+  "kind": "small-lab"
+ },
+ {
+  "company": "Turso",
+  "domain": "turso.tech",
+  "kind": "small-lab"
+ },
+ {
+  "company": "ParadeDB",
+  "domain": "paradedb.com",
+  "kind": "small-lab"
+ },
+ {
+  "company": "Tigris Data",
+  "domain": "tigrisdata.com",
+  "kind": "small-lab"
+ },
+ {
+  "company": "Runloop",
+  "domain": "runloop.ai",
+  "kind": "small-lab"
+ },
+ {
+  "company": "Freestyle",
+  "domain": "freestyle.sh",
+  "kind": "small-lab"
+ },
+ {
+  "company": "Val Town",
+  "domain": "val.town",
+  "kind": "small-lab"
+ },
+ {
+  "company": "Micro1",
+  "domain": "micro1.ai",
+  "kind": "small-lab"
+ },
+ {
+  "company": "Encord",
+  "domain": "encord.com",
+  "kind": "small-lab"
+ },
+ {
+  "company": "Datacurve",
+  "domain": "datacurve.ai",
+  "kind": "small-lab"
+ },
+ {
+  "company": "Gladia",
+  "domain": "gladia.io",
+  "kind": "small-lab"
+ },
+ {
+  "company": "LMNT",
+  "domain": "lmnt.com",
+  "kind": "small-lab"
+ },
+ {
+  "company": "Inworld AI",
+  "domain": "inworld.ai",
+  "kind": "small-lab"
+ },
+ {
+  "company": "Recraft",
+  "domain": "recraft.ai",
+  "kind": "small-lab"
+ },
+ {
+  "company": "Sync Labs",
+  "domain": "sync.so",
+  "kind": "small-lab"
+ },
+ {
+  "company": "Plastic Labs",
+  "domain": "plasticlabs.ai",
+  "kind": "small-lab"
+ },
+ {
+  "company": "Sieve",
+  "domain": "sievedata.com",
+  "kind": "small-lab"
+ },
+ {
+  "company": "Mosaic",
+  "domain": "mosaic.so",
+  "kind": "small-lab"
+ },
+ {
+  "company": "Rasa",
+  "domain": "rasa.com",
+  "kind": "small-lab"
+ },
+ {
+  "company": "Vespa",
+  "domain": "vespa.ai",
+  "kind": "small-lab"
+ },
+ {
+  "company": "Marqo",
+  "domain": "marqo.ai",
+  "kind": "small-lab"
+ },
+ {
+  "company": "Superlinked",
+  "domain": "superlinked.com",
+  "kind": "small-lab"
  }
 ]
