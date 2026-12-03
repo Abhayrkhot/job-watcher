@@ -1801,12 +1801,13 @@ class BigTechReaderTests(unittest.TestCase):
                              "standardizedLocations": ["San Diego, CA, US"]}}
 
         board = {"provider": "eightfold", "slug": "careers.qualcomm.com/qualcomm.com", "company": "Qualcomm"}
-        with patch("job_watcher.fetch_json", side_effect=fetch):
+        with patch("job_watcher.fetch_json", side_effect=fetch), patch("job_watcher.time.sleep") as sleep:
             jobs = job_watcher.fetch_eightfold_board(board, self.NOW)
         self.assertEqual([job["url"] for job in jobs], ["https://careers.qualcomm.com/careers/job/446"])
         self.assertEqual(jobs[0]["posted_at"], time.strftime("%Y-%m-%d", time.gmtime(midnight)))
         self.assertIn("United States", jobs[0]["locations"])
         self.assertEqual(jobs[0]["company_name"], "Qualcomm")
+        self.assertEqual([call.args[0] > 0 for call in sleep.call_args_list], [True])  # 10 s apart
 
     def test_big_tech_links_map_to_their_boards(self):
         amazon = job_watcher.board_from_url("https://www.amazon.jobs/en/jobs/101/sde", "Amazon Web Services")
@@ -2274,7 +2275,7 @@ class CoverageReaderTests(unittest.TestCase):
             ]}
 
         board = dict(job_watcher.BIG_TECH_HOSTS["explore.jobs.netflix.net"])
-        with patch("job_watcher.fetch_json", side_effect=fetch):
+        with patch("job_watcher.fetch_json", side_effect=fetch), patch("job_watcher.time.sleep"):
             jobs = job_watcher.fetch_eightfold_board(board, self.NOW)
         self.assertEqual(len(urls), 1)
         self.assertIn("/api/apply/v2/jobs?domain=netflix.com", urls[0])

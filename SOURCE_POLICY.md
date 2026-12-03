@@ -86,7 +86,7 @@ polling cadence (one board per company).
 | Google | `GET https://www.google.com/about/careers/applications/jobs/results/` (US, early career, newest first); job data is embedded in the page | 20 per page, at most 3 pages; no detail calls |
 | Apple | `GET https://jobs.apple.com/en-us/search` (US, newest first), then `GET /en-us/details/<id>/<title>` for new IDs; data is embedded in each page | 20 per page, at most 3 pages; job pages only for new IDs whose title passes the filter |
 | Meta | `GET https://www.metacareers.com/jobs/sitemap.xml`, then `GET /profile/job_details/<id>/` for new IDs, reading the schema.org `JobPosting` | Sitemap once per poll; job pages only for new IDs, at most 25 per poll |
-| Qualcomm (Eightfold) | `GET https://careers.qualcomm.com/api/pcsx/search` (US, newest first) and `/api/pcsx/position_details` | 10 per page, at most 5 pages; details only for new IDs |
+| Qualcomm (Eightfold) | `GET https://careers.qualcomm.com/api/pcsx/search` (US, newest first) and `/api/pcsx/position_details` | 10 per page; requests 10 s apart, at most 2 pages and 4 details per poll (it answered 429 to back-to-back pages); details only for new IDs; other Eightfold sites 2 s apart |
 
 ### Watchlist companies (2026-12-03)
 

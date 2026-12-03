@@ -1929,9 +1929,13 @@ EIGHTFOLD_MAX_PAGES = 5
 # 2026-11-27; on 2026-12-03 the second of two requests a few seconds apart), and reads
 # normally a minute later. So it gets one request every 15 s, the newest page of US jobs
 # per poll and two job descriptions; descriptions left over are read on the next run.
+# Qualcomm's list answered 429 on 106 of 348 polls over 2026-12-01 to 12-03 when its
+# pages and details went out back to back, so it is spaced too. Other sites get 2 s.
 EIGHTFOLD_SITE_LIMITS = {
     "apply.careers.microsoft.com": {"spacing": 15.0, "pages": 1, "details": 2},
+    "careers.qualcomm.com": {"spacing": 10.0, "pages": 2, "details": 4},
 }
+EIGHTFOLD_DEFAULT_SPACING_SECONDS = 2.0
 _eightfold_lock = threading.Lock()
 _eightfold_next_slot: dict[str, float] = {}
 APPLE_HYDRATION_RE = re.compile(r"window\.__staticRouterHydrationData\s*=\s*JSON\.parse\((\".*?\")\);", re.S)
@@ -2132,8 +2136,8 @@ def fetch_meta_board(board: dict, now: int) -> list[dict]:
 
 
 def eightfold_fetch(host: str, url: str) -> object:
-    """fetch_json, spaced per site for the sites in EIGHTFOLD_SITE_LIMITS."""
-    spacing = EIGHTFOLD_SITE_LIMITS.get(host, {}).get("spacing", 0.0)
+    """fetch_json, with requests to one site spaced (EIGHTFOLD_SITE_LIMITS)."""
+    spacing = EIGHTFOLD_SITE_LIMITS.get(host, {}).get("spacing", EIGHTFOLD_DEFAULT_SPACING_SECONDS)
     if spacing:
         with _eightfold_lock:
             current = time.monotonic()
