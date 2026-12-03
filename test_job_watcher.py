@@ -1192,6 +1192,8 @@ class MainRunTests(unittest.TestCase):
             patch("job_watcher.fetch_simplify", return_value=[]),
             patch("job_watcher.fetch_jobright", return_value=[]),
             patch("job_watcher.fetch_getro"),
+            patch("job_watcher.fetch_yc_directory"),
+            patch("job_watcher.fetch_hn_hiring"),
             patch("job_watcher.sys.argv", ["job_watcher.py"]),
         ]
         if fetch_json is not None:
@@ -1293,6 +1295,8 @@ class MainRunTests(unittest.TestCase):
                     patch("job_watcher.fetch_simplify", return_value=[]), \
                     patch("job_watcher.fetch_jobright", return_value=[]), \
                     patch("job_watcher.fetch_getro"), \
+                    patch("job_watcher.fetch_yc_directory"), \
+                    patch("job_watcher.fetch_hn_hiring"), \
                     patch("job_watcher.send_health_report_if_due"), \
                     patch("job_watcher.sys.argv", ["job_watcher.py"]), \
                     patch("job_watcher.send_push"), \
@@ -2432,6 +2436,147 @@ class GemReaderTests(unittest.TestCase):
         self.assertEqual(moved, {"provider": "gem", "slug": "retool", "migrated_from": "greenhouse:retool"})
 
 
+class SmallLabSourceTests(unittest.TestCase):
+    """YC job pages and the YC, Hacker News and VC discovery that finds small labs."""
+    NOW = int(time.time())
+
+    @staticmethod
+    def yc_page(props, posting=None):
+        import html as html_module
+        page = '<div data-page="' + html_module.escape(json.dumps({"props": props}), quote=True) + '"></div>'
+        if posting:
+            page += '<script type="application/ld+json">' + json.dumps({"@type": "JobPosting", **posting}) + "</script>"
+        return page
+
+    def test_yc_ages_and_requirements(self):
+        self.assertAlmostEqual(job_watcher.yc_age_days("about 3 hours"), 0.125)
+        self.assertEqual(job_watcher.yc_age_days("1 day"), 1)
+        self.assertEqual(job_watcher.yc_age_days("over 1 year"), 365)
+        self.assertEqual(job_watcher.yc_age_days("less than a minute"), 0)
+        self.assertIsNone(job_watcher.yc_age_days(None))
+        self.assertIn("3+ years", job_watcher.yc_requirements({"minExperience": "3+ years", "visa": "Will sponsor"}))
+        self.assertIn("not available", job_watcher.yc_requirements({"visa": "US citizen/visa only"}))
+        self.assertIn("New grads", job_watcher.yc_requirements({"minExperience": "Any (new grads ok)"}))
+
+    def test_yc_board_reads_new_job_pages_with_their_posting_time(self):
+        posted = datetime.fromtimestamp(self.NOW - 7200, timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+        listing = self.yc_page({"jobPostings": [
+            {"id": "200", "title": "Founding Engineer", "url": "/companies/acme/jobs/200-founding-engineer",
+             "createdAt": "about 2 hours", "companyName": "Acme"},
+            {"id": "100", "title": "Founding Engineer, Inference", "url": "/companies/acme/jobs/100-x", "createdAt": "4 months"},
+            {"id": "300", "title": "Account Executive", "url": "/companies/acme/jobs/300-ae", "createdAt": "1 day"},
+        ]})
+        detail = self.yc_page({"job": {"title": "Founding Engineer", "description": "**Acme** serves LLMs fast.",
+                                       "minExperience": "Any (new grads ok)", "visa": "Will sponsor",
+                                       "location": "San Francisco, CA, US"}},
+                              {"datePosted": posted, "applicantLocationRequirements": {"@type": "Country", "name": "US"}})
+        urls = []
+
+        def fetch(url):
+            urls.append(url)
+            return detail if "/jobs/200" in url else listing
+
+        board = {"provider": "yc", "slug": "acme"}
+        with patch("job_watcher.fetch_html", side_effect=fetch):
+            jobs = job_watcher.fetch_yc_board(board, self.NOW)
+        self.assertEqual(urls, ["https://www.ycombinator.com/companies/acme/jobs",
+                                "https://www.ycombinator.com/companies/acme/jobs/200-founding-engineer"])
+        job = jobs[0]
+        self.assertEqual(job["company_name"], "Acme")
+        self.assertEqual(job["locations"], ["San Francisco, CA, US", "United States"])
+        self.assertEqual(job["posted_precision"], "time")
+        self.assertIn("New grads are welcome", job["description"])
+        self.assertTrue(matches(job))
+        self.assertEqual(sorted(board["_listed_ids"]), ["100", "200", "300"])
+
+    def test_yc_no_sponsorship_and_years_are_filtered(self):
+        job = {"title": "Software Engineer", "active": True, "posted_at": self.NOW - 60, "locations": ["New York, NY, US"],
+               "description": job_watcher.yc_requirements({"visa": "US citizen/visa only"})}
+        self.assertEqual(rejection_reason(job, self.NOW), "no_sponsorship")
+        job["description"] = job_watcher.yc_requirements({"minExperience": "3+ years"})
+        self.assertEqual(rejection_reason(job, self.NOW), "too_much_experience")
+
+    def test_founding_engineer_is_a_software_role(self):
+        self.assertIsNone(job_watcher.title_rejection("Founding Engineer"))
+        self.assertIsNone(job_watcher.title_rejection("Founding Engineers"))
+        self.assertIsNotNone(job_watcher.title_rejection("Founding Account Executive"))
+        self.assertIsNotNone(job_watcher.title_rejection("Founding Designer"))
+
+    def test_a_run_reads_at_most_sixty_yc_boards(self):
+        connection = sqlite3.connect(":memory:")
+        self.addCleanup(connection.close)
+        connection.execute("CREATE TABLE board_stats (board_key TEXT PRIMARY KEY, last_checked INTEGER NOT NULL, "
+                           "relevant_count INTEGER NOT NULL DEFAULT 0, match_count INTEGER NOT NULL DEFAULT 0, "
+                           "failure_count INTEGER NOT NULL DEFAULT 0)")
+        boards = [{"provider": "yc", "slug": f"co{n}"} for n in range(100)] + [{"provider": "ashby", "slug": "a"}]
+        due = select_due_boards(connection, boards, self.NOW)
+        self.assertEqual(sum(board["provider"] == "yc" for board in due), 60)
+        self.assertIn({"provider": "ashby", "slug": "a"}, due)
+
+    def test_yc_links_map_to_yc_boards(self):
+        board = job_watcher.board_from_url("https://www.ycombinator.com/companies/Acme/jobs/200-founding-engineer")
+        self.assertEqual((board["provider"], board["slug"]), ("yc", "acme"))
+        self.assertIsNone(job_watcher.board_from_url("https://www.ycombinator.com/companies/industry/ai"))
+        self.assertIsNone(job_watcher.board_from_url("https://www.ycombinator.com/jobs"))
+
+    def test_yc_directory_adds_small_hiring_tech_companies_once_a_day(self):
+        directory = [
+            {"name": "Acme AI", "slug": "acme-ai", "status": "Active", "isHiring": True, "team_size": 6,
+             "tags": ["AI", "Developer Tools"], "regions": ["United States of America"]},
+            {"name": "Known Co", "slug": "known", "status": "Active", "isHiring": True, "team_size": 20,
+             "tags": ["AI"], "regions": ["Remote"]},
+            {"name": "Big Co", "slug": "big", "status": "Active", "isHiring": True, "team_size": 5000,
+             "tags": ["AI"], "regions": ["United States of America"]},
+            {"name": "Bakery", "slug": "bakery", "status": "Active", "isHiring": True, "team_size": 4,
+             "tags": ["Consumer"], "regions": ["United States of America"]},
+            {"name": "London AI", "slug": "london-ai", "status": "Active", "isHiring": True, "team_size": 4,
+             "tags": ["AI"], "regions": ["United Kingdom"], "all_locations": "London, England, United Kingdom"},
+        ]
+        connection = sqlite3.connect(":memory:")
+        self.addCleanup(connection.close)
+        connection.execute("CREATE TABLE source_checks (source TEXT PRIMARY KEY, last_checked INTEGER NOT NULL)")
+        registry = Path(tempfile.mkdtemp()) / "ats_boards.json"
+        registry.write_text("[]")
+        boards = [{"provider": "ashby", "slug": "known-co", "company": "Known Co"}]
+        with patch("job_watcher.fetch_conditional", return_value=json.dumps(directory).encode()) as fetch, \
+                patch("job_watcher.load_board_denylist", return_value=set()):
+            job_watcher.fetch_yc_directory(connection, boards, self.NOW, registry)
+            job_watcher.fetch_yc_directory(connection, boards, self.NOW + 600, registry)
+        self.assertEqual(fetch.call_count, 1)
+        self.assertEqual(json.loads(registry.read_text()),
+                         [{"provider": "yc", "slug": "acme-ai", "company": "Acme AI", "source": "yc-directory"}])
+
+    def test_hn_who_is_hiring_threads_give_boards(self):
+        self.assertEqual(job_watcher.hn_company("Acme AI (YC W26) | Founding Engineer | SF<p>We build..."), "Acme AI")
+        self.assertEqual(job_watcher.hn_company("Mastra YC'25 | Engineers | SF"), "Mastra")
+        self.assertEqual(job_watcher.hn_company("Checkly | SWE | Remote"), "Checkly")
+        thread = {"children": [
+            {"text": 'Acme AI | Founding Engineer | SF<p>Apply: <a href="https:&#x2F;&#x2F;jobs.ashbyhq.com&#x2F;acme-ai">here</a>'},
+            {"text": 'Jane Street | SWE<p><a href="https://jobs.lever.co/janestreet">jobs</a>'},
+            {"text": 'Known | SWE<p><a href="https://boards.greenhouse.io/known">jobs</a> and <a href="https://example.com/careers">site</a>'},
+        ]}
+
+        def fetch(url, data=None):
+            if "search_by_date" in url:
+                return {"hits": [
+                    {"objectID": "1", "title": "Ask HN: Who is hiring? (December 2026)", "created_at_i": self.NOW - 86400},
+                    {"objectID": "2", "title": "Ask HN: Who wants to be hired? (December 2026)", "created_at_i": self.NOW - 86400},
+                    {"objectID": "3", "title": "Ask HN: Who is hiring? (June 2026)", "created_at_i": self.NOW - 180 * 86400},
+                ]}
+            self.assertTrue(url.endswith("/items/1"))
+            return thread
+
+        connection = sqlite3.connect(":memory:")
+        self.addCleanup(connection.close)
+        connection.execute("CREATE TABLE source_checks (source TEXT PRIMARY KEY, last_checked INTEGER NOT NULL)")
+        registry = Path(tempfile.mkdtemp()) / "ats_boards.json"
+        registry.write_text("[]")
+        with patch("job_watcher.fetch_json", side_effect=fetch), patch("job_watcher.load_board_denylist", return_value=set()):
+            job_watcher.fetch_hn_hiring(connection, [{"provider": "greenhouse", "slug": "known"}], self.NOW, registry)
+        self.assertEqual(json.loads(registry.read_text()),
+                         [{"provider": "ashby", "slug": "acme-ai", "company": "Acme AI", "source": "hn-whoishiring"}])
+
+
 class WatchlistToolTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -2444,7 +2589,7 @@ class WatchlistToolTests(unittest.TestCase):
     def test_watchlist_entries_are_well_formed(self):
         entries = self.tool.load_watchlist()
         self.assertGreater(len(entries), 400)
-        self.assertEqual({entry["kind"] for entry in entries}, {"big-tech", "ai-lab", "inference", "startup"})
+        self.assertEqual({entry["kind"] for entry in entries}, {"big-tech", "ai-lab", "inference", "small-lab", "startup"})
         keys = [job_watcher.company_key(entry["company"]) for entry in entries]
         self.assertEqual(len(keys), len(set(keys)))
 

@@ -41,7 +41,12 @@ BASE_POLL_SECONDS = 10 * 60
 # Workday hosts throttle (1500+ tenants share a few hosts), so quiet tenants wait longer.
 # iCIMS has no cheap list (each poll reads a 100 KB search page), so like Workday its
 # quiet boards are read every 20 minutes rather than 10.
-PROVIDER_BASE_POLL_SECONDS = {"workday": 20 * 60, "icims": 20 * 60}
+# A YC company's jobs page is a 100 KB+ HTML page and small startups post rarely, so
+# quiet YC boards are read hourly.
+PROVIDER_BASE_POLL_SECONDS = {"workday": 20 * 60, "icims": 20 * 60, "yc": 60 * 60}
+# Most boards a run reads from one site, oldest due first; the rest stay due. About 700
+# YC boards read hourly is about 45 a run, so 60 leaves room without bursts to YC.
+PROVIDER_RUN_CAPS = {"yc": 60}
 # launchd starts a missed run the moment the Mac wakes, often before DNS is back.
 NETWORK_WAIT_SECONDS = 60
 NETWORK_RETRY_SECONDS = 5
@@ -69,7 +74,7 @@ FILTER_NO_SPONSORSHIP = os.environ.get("JOB_WATCHER_KEEP_NO_SPONSORSHIP") != "1"
 SUPPORTED_PROVIDERS = {
     "ashby", "greenhouse", "lever", "lever-eu", "recruitee", "smartrecruiters",
     "workable", "workday", "oracle", "bamboohr", "rippling", "jobvite", "jazzhr",
-    "amazon", "google", "apple", "meta", "eightfold", "icims", "ukg", "jibe", "gem",
+    "amazon", "google", "apple", "meta", "eightfold", "icims", "ukg", "jibe", "gem", "yc",
 }
 # --- Role filter --------------------------------------------------------------
 # Recall first: accept anything in the software / data / ML area and reject only
@@ -91,7 +96,8 @@ WEAK_ROLE_DOMAIN_RE = re.compile(
     r"insights|statistic\w*)\b"
 )
 SELF_SUFFICIENT_ROLE_RE = re.compile(
-    r"\b(?:developers?|programmer|sde|swe|sdet|mts|member of (?:the )?technical staff)\b"
+    r"\b(?:developers?|programmer|sde|swe|sdet|mts|member of (?:the )?technical staff|"
+    r"founding engineers?)\b"  # small labs and startups title their first engineers this way
 )
 DOMAIN_RE = re.compile(
     r"\b(?:software|sw|full[- ]?stack|back[- ]?end|front[- ]?end|web|mobile|ios|android|"
@@ -958,7 +964,17 @@ def select_due_boards(
         if next_check <= current_time:
             due.append((next_check, board_key, board))
     due.sort(key=lambda item: (item[0], item[1]))
-    return [item[2] for item in due[:ATS_BATCH_SIZE]]
+    picked, taken = [], Counter()
+    for _, _, board in due:
+        cap = PROVIDER_RUN_CAPS.get(board["provider"])
+        if cap is not None:
+            if taken[board["provider"]] >= cap:
+                continue
+            taken[board["provider"]] += 1
+        picked.append(board)
+        if len(picked) >= ATS_BATCH_SIZE:
+            break
+    return picked
 
 
 def record_board_success(
@@ -1478,7 +1494,7 @@ def read_board(board: dict) -> list[dict]:
 
 DETAIL_PROVIDERS = {
     "greenhouse", "smartrecruiters", "workday", "oracle", "bamboohr", "rippling", "jobvite",
-    "amazon", "google", "apple", "meta", "eightfold", "icims", "ukg",
+    "amazon", "google", "apple", "meta", "eightfold", "icims", "ukg", "yc",
 }
 MAX_DETAIL_FETCHES_PER_BOARD = 25
 WORKDAY_PAGE_SIZE = 20
@@ -2279,6 +2295,86 @@ def fetch_gem_board(board: dict, now: int) -> list[dict]:
     return jobs
 
 
+# --- Y Combinator company job pages ------------------------------------------------
+# Enabled on 2026-12-03 by the owner's decision (see SOURCE_POLICY.md). Hundreds of small
+# YC startups (most with ten people or fewer) post only on YC's Work at a Startup, where
+# few people apply. Each company's public jobs page (ycombinator.com/companies/<slug>/jobs,
+# which robots.txt allows) lists its jobs; a new job's own page carries the description,
+# YC's minimum-experience and visa fields, and a schema.org JobPosting with its time.
+YC_COMPANY_JOBS_URL = "https://www.ycombinator.com/companies/{slug}/jobs"
+YC_PAGE_DATA_RE = re.compile(r'data-page="([^"]+)"')
+YC_AGE_RE = re.compile(r"(\d+|an?|less than a)\s*(minute|hour|day|week|month|year)", re.I)
+YC_AGE_DAYS = {"minute": 1 / 1440, "hour": 1 / 24, "day": 1, "week": 7, "month": 30, "year": 365}
+# YC's visa field. "US citizen/visa only" means the company hires only people already
+# allowed to work in the US, which is what the no-sponsorship rule is for.
+YC_VISA_TEXT = {
+    "US citizen/visa only": "Visa sponsorship is not available.",
+    "Will sponsor": "We sponsor visas.",
+}
+
+
+def yc_page_data(page_html: str) -> dict:
+    match = YC_PAGE_DATA_RE.search(page_html)
+    if not match:
+        raise ValueError("YC page has no page data")
+    return (json.loads(html.unescape(match.group(1))) or {}).get("props") or {}
+
+
+def yc_age_days(text: object) -> float | None:
+    """ "about 3 hours" -> 0.125, "1 day" -> 1, "over 1 year" -> 365."""
+    match = YC_AGE_RE.search(str(text or ""))
+    if not match:
+        return None
+    count = match.group(1).lower()
+    number = 0 if count.startswith("less") else 1 if count in ("a", "an") else int(count)
+    return number * YC_AGE_DAYS[match.group(2).lower()]
+
+
+def yc_requirements(job: dict) -> str:
+    """YC's structured fields, phrased so the experience and sponsorship rules read them."""
+    lines = []
+    experience = str(job.get("minExperience") or "")
+    years = re.match(r"(\d+)\+? years?", experience)
+    if years:
+        lines.append(f"Minimum experience required: {years.group(1)}+ years.")
+    elif "new grad" in experience.lower():
+        lines.append("New grads are welcome.")
+    if YC_VISA_TEXT.get(str(job.get("visa") or "")):
+        lines.append(YC_VISA_TEXT[str(job.get("visa"))])
+    return "\n".join(lines)
+
+
+def fetch_yc_board(board: dict, now: int) -> list[dict]:
+    """A YC company's jobs. The slug is the company's ycombinator.com slug."""
+    props = yc_page_data(fetch_html(YC_COMPANY_JOBS_URL.format(slug=urllib.parse.quote(str(board["slug"])))))
+    plan = DetailPlan(board)
+    for job in props.get("jobPostings") or []:
+        age = yc_age_days(job.get("createdAt"))
+        plan.consider(job.get("id"), job.get("title"), age is not None and age <= 2, job,
+                      just_posted=age is not None and age < 1)
+
+    def one(job_id, job):
+        page = fetch_html("https://www.ycombinator.com" + str(job.get("url") or ""))
+        detail = yc_page_data(page).get("job") or job
+        posting = ld_job_posting(page)
+        locations = [part.strip() for part in str(detail.get("location") or job.get("location") or "").split(" / ")]
+        country = (posting.get("applicantLocationRequirements") or {})
+        if isinstance(country, dict) and str(country.get("name") or "").upper() in ("US", "USA"):
+            locations.append("United States")
+        job_out = with_posting(direct_job(
+            board, job_id, str(detail.get("title") or job.get("title") or "").strip(),
+            [location for location in locations if location],
+            "https://www.ycombinator.com" + str(job.get("url") or ""),
+            "\n".join(filter(None, [plain_text(str(detail.get("description") or "")), yc_requirements(detail)])),
+            None,
+        ), posting.get("datePosted"), now)
+        if job.get("companyName") and not board.get("company"):
+            job_out["company_name"] = str(job["companyName"])
+        return job_out
+
+    return plan.details(one)
+
+
 # --- iCIMS and UKG -------------------------------------------------------------------
 # Enabled on 2026-11-28 by the owner's decision (see SOURCE_POLICY.md). About a third
 # of Simplify's new-grad roles sit on systems with no reader, iCIMS and UKG among the
@@ -2434,6 +2530,7 @@ CAREER_SITE_FETCHERS = {
     "eightfold": fetch_eightfold_board,
     "jibe": fetch_jibe_board,
     "gem": fetch_gem_board,
+    "yc": fetch_yc_board,
     "greenhouse": fetch_greenhouse_board,
     "smartrecruiters": fetch_smartrecruiters_board,
     "workday": fetch_workday_board,
@@ -2579,6 +2676,9 @@ def board_from_url(url: str, company: str = "") -> dict | None:
         board = {"provider": "bamboohr", "slug": host.split(".")[0]}
     elif host.endswith(".applytojob.com"):
         board = {"provider": "jazzhr", "slug": host.split(".")[0]}
+    elif host in {"www.ycombinator.com", "ycombinator.com"} and path[:1] == ["companies"] and len(path) > 1 \
+            and not path[1].startswith(("?", "industry", "location", "batch", "tags")):
+        board = {"provider": "yc", "slug": path[1].lower()}
     elif host == "jobs.gem.com" and path:
         board = {"provider": "gem", "slug": path[0]}
     elif host == "jobs.jobvite.com" and path:
@@ -3213,6 +3313,9 @@ def fetch_jobright(
 GETRO_NETWORKS = {
     "accel": 8672, "general-catalyst": 222, "khosla": 257, "insight": 246, "thrive": 2105,
     "menlo": 767, "ggv": 764, "8vc": 1005, "nfx": 307,
+    # Added 2026-12-03 for small AI and deep-tech companies.
+    "sv-angel": 880, "lux": 103, "firstmark": 45303, "foundation": 941, "innovation-endeavors": 156,
+    "madrona": 151, "scale-vp": 776, "headline": 3293, "lerer-hippeau": 120,
 }
 GETRO_SEARCH_URL = "https://api.getro.com/api/v2/collections/{network}/search/jobs"
 GETRO_FILTERS = {
@@ -3287,6 +3390,136 @@ def fetch_getro(
         print(f"Getro: added {len(new_boards)} portfolio boards: " + ", ".join(
             f"{provider} {count}" for provider, count in counts.most_common()
         ))
+
+
+# --- YC directory and Hacker News "Who is hiring" (board discovery) -------------------
+# Enabled on 2026-12-03 by the owner's decision (see SOURCE_POLICY.md): small labs and
+# startups, where few people apply, rarely reach Simplify's lists. Once a day the YC
+# company directory (the public yc-oss mirror of YC's directory on GitHub Pages) names
+# the small YC tech companies that are hiring in the US; each one the registry lacks
+# gets a YC jobs-page board. Twice a day the last two months of Hacker News "Who is
+# hiring" threads (through HN's public Algolia API) are read for links to job boards.
+# Neither source is ever alerted itself.
+YC_DIRECTORY_URL = "https://yc-oss.github.io/api/companies/hiring.json"
+YC_DIRECTORY_INTERVAL_SECONDS = 24 * 60 * 60
+YC_MAX_TEAM_SIZE = 300
+YC_TECH_TAGS = {
+    "AI", "Machine Learning", "Generative AI", "AI Assistant", "Developer Tools", "Infrastructure",
+    "Robotics", "Computer Vision", "Open Source", "API", "Deep Learning", "Data Engineering", "NLP",
+    "Hard Tech", "Cloud Computing", "DevOps", "Security", "Cybersecurity", "Databases", "AIOps",
+    "Semiconductors", "Analytics", "Big Data", "LLMs", "Autonomous Vehicles", "Drones",
+    "Quantum Computing", "Data Science", "Conversational AI", "AI Infrastructure",
+}
+HN_SEARCH_URL = "https://hn.algolia.com/api/v1/search_by_date?tags=story,author_whoishiring&hitsPerPage=20"
+HN_ITEM_URL = "https://hn.algolia.com/api/v1/items/{id}"
+HN_INTERVAL_SECONDS = 12 * 60 * 60
+HN_MAX_THREAD_AGE_SECONDS = 65 * 24 * 60 * 60
+HN_LINK_RE = re.compile(r'href="([^"]+)"')
+
+
+def yc_hiring_companies(companies: list[dict]) -> list[dict]:
+    """Small YC tech companies hiring in the US (or remotely)."""
+    picked = []
+    for company in companies if isinstance(companies, list) else []:
+        regions = set(company.get("regions") or [])
+        in_us = bool(regions & {"United States of America", "America / Canada", "Remote"}) \
+            or "US" in str(company.get("all_locations") or "")
+        if (company.get("status") == "Active" and company.get("isHiring") and in_us
+                and set(company.get("tags") or []) & YC_TECH_TAGS
+                and 0 < int(company.get("team_size") or 0) <= YC_MAX_TEAM_SIZE and company.get("slug")):
+            picked.append(company)
+    return picked
+
+
+def add_discovered_boards(new_boards: list[dict], registry_path: Path, label: str) -> None:
+    if not new_boards:
+        return
+    source_path = registry_path if registry_path.exists() else BOOTSTRAP_BOARDS_PATH
+    current = json.loads(source_path.read_text()) if source_path.exists() else []
+    write_registry(current + new_boards, registry_path)
+    counts = Counter(board["provider"] for board in new_boards)
+    print(f"{label}: added {len(new_boards)} boards: " + ", ".join(
+        f"{provider} {count}" for provider, count in counts.most_common()))
+
+
+def source_due(connection: sqlite3.Connection, source: str, now: int, interval: int) -> bool:
+    row = connection.execute("SELECT last_checked FROM source_checks WHERE source = ?", (source,)).fetchone()
+    if row and now - int(row[0]) < interval:
+        return False
+    connection.execute(
+        "INSERT INTO source_checks(source, last_checked) VALUES (?, ?) "
+        "ON CONFLICT(source) DO UPDATE SET last_checked=excluded.last_checked",
+        (source, now),
+    )
+    return True
+
+
+def fetch_yc_directory(
+    connection: sqlite3.Connection, boards: list[dict], now: int, registry_path: Path
+) -> None:
+    if not source_due(connection, "yc-directory", now, YC_DIRECTORY_INTERVAL_SECONDS):
+        return
+    try:
+        body = fetch_conditional(connection, YC_DIRECTORY_URL)
+        companies = yc_hiring_companies(json.loads(body)) if body is not None else []
+    except Exception as exc:
+        print(f"YC directory failed: {exc}", file=sys.stderr)
+        return
+    known_keys = {registry_key(board) for board in boards} | load_board_denylist()
+    known_names = {company_key(board_company(board)) for board in boards}
+    new_boards = []
+    for company in companies:
+        board = {"provider": "yc", "slug": str(company["slug"]).lower(), "company": str(company.get("name") or "")}
+        name = company_key(board["company"])
+        if (registry_key(board) in known_keys or not name or name in known_names
+                or normalize_company(board["company"]) in EXCLUDED_COMPANIES):
+            continue
+        known_keys.add(registry_key(board))
+        known_names.add(name)
+        new_boards.append({**board, "source": "yc-directory"})
+    add_discovered_boards(new_boards, registry_path, "YC directory")
+
+
+def hn_company(comment_html: str) -> str:
+    """ "Acme AI | Founding Engineer | SF" -> "Acme AI" (Who is hiring posts lead with it)."""
+    first = re.split(r"<p>|\n", html.unescape(comment_html or ""), maxsplit=1)[0]
+    name = re.sub(r"<[^>]+>", "", first).split("|")[0].strip()
+    name = re.sub(r"\s*\([^)]*\)\s*$", "", name)
+    name = re.sub(r"\s*\(?\bYC\b\s*['\u2019]?\s*[A-Z]?\d{2,4}\)?\s*$", "", name)  # "Mastra YC'25"
+    return name if 1 < len(name) <= 40 else ""
+
+
+def fetch_hn_hiring(
+    connection: sqlite3.Connection, boards: list[dict], now: int, registry_path: Path
+) -> None:
+    if not source_due(connection, "hn-whoishiring", now, HN_INTERVAL_SECONDS):
+        return
+    known_keys = {registry_key(board) for board in boards} | load_board_denylist()
+    known_keys |= {str(board["migrated_from"]).lower() for board in boards if board.get("migrated_from")}
+    new_boards = []
+    try:
+        stories = [
+            hit for hit in (fetch_json(HN_SEARCH_URL).get("hits") or [])
+            if str(hit.get("title") or "").lower().startswith("ask hn: who is hiring")
+            and now - int(hit.get("created_at_i") or 0) <= HN_MAX_THREAD_AGE_SECONDS
+        ]
+        for story in stories:
+            thread = fetch_json(HN_ITEM_URL.format(id=story["objectID"]))
+            for comment in thread.get("children") or []:
+                text = str(comment.get("text") or "")
+                company = hn_company(text)
+                if company and normalize_company(company) in EXCLUDED_COMPANIES:
+                    continue
+                for link in HN_LINK_RE.findall(html.unescape(text)):
+                    board = board_from_url(html.unescape(link), company)
+                    if not board or board["provider"] not in SUPPORTED_PROVIDERS:
+                        continue
+                    if registry_key(board) not in known_keys:
+                        known_keys.add(registry_key(board))
+                        new_boards.append({**board, "source": "hn-whoishiring"})
+    except Exception as exc:
+        print(f"HN Who is hiring failed: {exc}", file=sys.stderr)
+    add_discovered_boards(new_boards, registry_path, "HN Who is hiring")
 
 
 def fetch_text(url: str) -> str:
@@ -4568,6 +4801,8 @@ def main() -> int:
             aggregator_results += fetch_simplify(connection, boards, checked_at, BOARDS_PATH)
             aggregator_results += fetch_jobright(connection, boards, checked_at, BOARDS_PATH)
             fetch_getro(connection, load_boards(), checked_at, BOARDS_PATH)
+            fetch_yc_directory(connection, load_boards(), checked_at, BOARDS_PATH)
+            fetch_hn_hiring(connection, load_boards(), checked_at, BOARDS_PATH)
             feed_results, failed_feeds = fetch_due_feeds(connection, feeds, checked_at)
         candidates = []
         initialized_count = 0

@@ -238,7 +238,7 @@ def main() -> int:
     boards = jw.load_boards()
     covered, missing = coverage(watchlist, boards)
     if not args:
-        for kind in ("big-tech", "ai-lab", "inference", "startup"):
+        for kind in ("big-tech", "ai-lab", "inference", "small-lab", "startup"):
             total = sum(1 for entry in covered + missing if entry["kind"] == kind)
             have = sum(1 for entry in covered if entry["kind"] == kind)
             print(f"{kind:9} {have:4} of {total:4} have a board")

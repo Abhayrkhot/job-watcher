@@ -111,10 +111,22 @@ Greenhouse, Ashby, Lever, and Gem, accepted only when the board's own name or we
 the verified ones. Add a company to the watchlist and run it again.
 
 VC portfolio job boards on Getro (Accel, General Catalyst, Khosla, Insight, Thrive,
-Menlo, GGV, 8VC, NFX) are read every three hours for entry-level US software and data
+Menlo, GGV, 8VC, NFX, SV Angel, Lux, FirstMark, Foundation Capital, Innovation
+Endeavors, Madrona, Scale Venture Partners, Headline, Lerer Hippeau) are read every three hours for entry-level US software and data
 jobs from the past two weeks. They are used only to find startups' own boards
 (Greenhouse, Ashby, Lever, Workday, and the rest), which join the registry and are
 polled from then on; Getro's listings are never mailed.
+
+Small labs and startups, where few people apply, are found two more ways. Once a day
+the YC company directory names the small YC tech companies (300 people or fewer, most
+under ten) hiring in the US; each one the registry lacks gets a YC board, which reads
+the company's public jobs page on ycombinator.com hourly and each new job's page (its
+description, posting time, and YC's experience and visa fields, so "3+ years" and "US
+citizen/visa only" are filtered like any posting). At most 60 YC pages are read a
+run. Twice a day the last two months of Hacker News "Who is hiring" threads are read
+for links to job boards, which join the registry. The watchlist also names about 90
+small labs (`small-lab`): research labs, inference and training infrastructure, agent
+and developer tools, robotics. "Founding Engineer" counts as a software role.
 
 iCIMS and UKG (UltiPro) boards are read too, and are harvested from Simplify and
 found by Jobright discovery like the others. iCIMS has no JSON, so the portal's search
