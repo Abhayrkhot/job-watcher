@@ -2616,6 +2616,10 @@ class WatchlistToolTests(unittest.TestCase):
                                                 "LinkedIn Partner Sandbox - RSC test"))
         self.assertFalse(self.tool.name_matches({"company": "Basis", "domain": "getbasis.ai"},
                                                 "Basis | https://basis.com/company/"))
+        self.assertFalse(self.tool.name_matches({"company": "Nomic AI", "domain": "nomic.ai"},
+                                                "nomic | https://www.nomic.bio/"))
+        self.assertTrue(self.tool.name_matches({"company": "Thunder Compute", "domain": "thundercompute.com"},
+                                               "Thunder Compute | https://www.thundercompute.com"))
 
     def test_a_phenom_site_leads_to_the_ats_its_jobs_apply_through(self):
         payload = {"refineSearch": {"data": {"jobs": [

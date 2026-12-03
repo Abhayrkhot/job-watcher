@@ -97,8 +97,9 @@ def name_matches(entry: dict, name: str) -> bool:
     head, _, site = text.partition("|")
     if site.strip():  # the board names its company's website: that decides it
         host = urllib.parse.urlsplit(site.strip() if "//" in site else "https://" + site.strip()).netloc
-        labels = [part for part in host.split(".") if part not in ("www", "jobs", "careers")]
-        return bool(labels) and labels[0] == label(entry)
+        host = re.sub(r"^(?:www|jobs|careers)\.", "", host.lower())
+        # The whole domain: nomic.bio is not nomic.ai, arcade.software is not arcade.dev.
+        return host == entry["domain"].lower() or host.endswith("." + entry["domain"].lower())
     words = [word for word in re.findall(r"[a-z0-9]+", head) if word not in NAME_FILLER]
     wanted = [word for word in re.findall(r"[a-z0-9]+", entry["company"].lower()) if word not in NAME_FILLER]
     joined = "".join(words)
