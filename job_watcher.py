@@ -3394,14 +3394,17 @@ def fetch_getro(
 
 # --- YC directory and Hacker News "Who is hiring" (board discovery) -------------------
 # Enabled on 2026-12-03 by the owner's decision (see SOURCE_POLICY.md): small labs and
-# startups, where few people apply, rarely reach Simplify's lists. Once a day the YC
+# startups, where few people apply, rarely reach Simplify's lists. Every hour the YC
 # company directory (the public yc-oss mirror of YC's directory on GitHub Pages) names
 # the small YC tech companies that are hiring in the US; each one the registry lacks
 # gets a YC jobs-page board. Twice a day the last two months of Hacker News "Who is
 # hiring" threads (through HN's public Algolia API) are read for links to job boards.
 # Neither source is ever alerted itself.
 YC_DIRECTORY_URL = "https://yc-oss.github.io/api/companies/hiring.json"
-YC_DIRECTORY_INTERVAL_SECONDS = 24 * 60 * 60
+# The mirror is rebuilt once a day at no fixed time (04:42 to 19:16 UTC in the week to
+# 2026-12-02); an hourly conditional GET is usually a 304 and sees each rebuild within
+# the hour.
+YC_DIRECTORY_INTERVAL_SECONDS = 60 * 60
 YC_MAX_TEAM_SIZE = 300
 YC_TECH_TAGS = {
     "AI", "Machine Learning", "Generative AI", "AI Assistant", "Developer Tools", "Infrastructure",

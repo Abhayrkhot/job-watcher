@@ -117,8 +117,8 @@ jobs from the past two weeks. They are used only to find startups' own boards
 (Greenhouse, Ashby, Lever, Workday, and the rest), which join the registry and are
 polled from then on; Getro's listings are never mailed.
 
-Small labs and startups, where few people apply, are found two more ways. Once a day
-the YC company directory names the small YC tech companies (300 people or fewer, most
+Small labs and startups, where few people apply, are found two more ways. Every hour
+the YC company directory (rebuilt about once a day) names the small YC tech companies (300 people or fewer, most
 under ten) hiring in the US; each one the registry lacks gets a YC board, which reads
 the company's public jobs page on ycombinator.com hourly and each new job's page (its
 description, posting time, and YC's experience and visa fields, so "3+ years" and "US

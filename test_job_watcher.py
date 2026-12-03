@@ -2519,7 +2519,7 @@ class SmallLabSourceTests(unittest.TestCase):
         self.assertIsNone(job_watcher.board_from_url("https://www.ycombinator.com/companies/industry/ai"))
         self.assertIsNone(job_watcher.board_from_url("https://www.ycombinator.com/jobs"))
 
-    def test_yc_directory_adds_small_hiring_tech_companies_once_a_day(self):
+    def test_yc_directory_adds_small_hiring_tech_companies_hourly(self):
         directory = [
             {"name": "Acme AI", "slug": "acme-ai", "status": "Active", "isHiring": True, "team_size": 6,
              "tags": ["AI", "Developer Tools"], "regions": ["United States of America"]},
@@ -2546,7 +2546,9 @@ class SmallLabSourceTests(unittest.TestCase):
                 patch("job_watcher.load_board_denylist", return_value=set()):
             job_watcher.fetch_yc_directory(connection, boards, self.NOW, registry)
             job_watcher.fetch_yc_directory(connection, boards, self.NOW + 600, registry)
-        self.assertEqual(fetch.call_count, 1)
+            self.assertEqual(fetch.call_count, 1)
+            job_watcher.fetch_yc_directory(connection, boards, self.NOW + 3600, registry)
+        self.assertEqual(fetch.call_count, 2)
         self.assertEqual(json.loads(registry.read_text()),
                          [{"provider": "yc", "slug": "acme-ai", "company": "Acme AI", "source": "yc-directory"}])
 

@@ -124,7 +124,7 @@ cookies with an honest User-Agent; the two discovery sources are never alerted.
 | Source | Endpoint | Constraints |
 | --- | --- | --- |
 | YC company jobs pages | `GET https://www.ycombinator.com/companies/<slug>/jobs` (allowed by robots.txt), then the page of each new job (its schema.org `JobPosting` and YC's experience and visa fields) | Quiet boards hourly; at most 60 YC boards a run; job pages only for new IDs listed in the last two days whose title passes; YC's "US citizen/visa only" counts as no sponsorship |
-| YC directory (discovery) | `GET https://yc-oss.github.io/api/companies/hiring.json` (a public GitHub Pages mirror of YC's directory) | Conditional GET once a day; active US or remote companies with at most 300 people and a tech tag become YC boards, unless the registry already has the company |
+| YC directory (discovery) | `GET https://yc-oss.github.io/api/companies/hiring.json` (a public GitHub Pages mirror of YC's directory) | Conditional GET hourly (the mirror is rebuilt about once a day, so most answers are 304); active US or remote companies with at most 300 people and a tech tag become YC boards, unless the registry already has the company |
 | Hacker News "Who is hiring" (discovery) | `GET https://hn.algolia.com/api/v1/search_by_date?tags=story,author_whoishiring` and `/api/v1/items/<id>` (HN's public Algolia API) | Twice a day; threads from the last 65 days; only links to job boards the watcher reads are kept |
 
 Consider-hosted boards (Sequoia, Kleiner Perkins, Lightspeed, Bessemer, GV, Felicis)
