@@ -212,7 +212,8 @@ def main() -> int:
     with ThreadPoolExecutor(8) as executor:
         results = list(executor.map(find, todo))
     known = {jw.registry_key(board) for board in boards} | jw.load_board_denylist()
-    additions = []
+    unnamed = {jw.registry_key(board) for board in boards if not board.get("company")}
+    additions, labels = [], {}
     for result in results:
         good = [c for c in result["candidates"] if c["verified"]]
         for candidate in result["candidates"]:
@@ -223,17 +224,25 @@ def main() -> int:
             print(f'- {result["company"]:28} no readable board found')
         for candidate in good:
             key = jw.registry_key(candidate["board"])
-            if key not in known:
+            if key in unnamed:
+                # Polled already, but under its slug ("Gleanwork"): alerts and coverage
+                # should use the company's name.
+                labels[key] = result["company"]
+            elif key not in known:
                 known.add(key)
                 additions.append({**candidate["board"], "company": result["company"], "source": "watchlist"})
-    print(f"{len(additions)} verified boards not yet in the registry")
-    if add and additions:
+    print(f"{len(additions)} verified boards not yet in the registry; "
+          f"{len(labels)} polled boards to name ({', '.join(sorted(labels.values()))})")
+    if add and (additions or labels):
         path = jw.BOARDS_PATH if jw.BOARDS_PATH.exists() else jw.BOOTSTRAP_BOARDS_PATH
         current = json.loads(path.read_text())
-        backup = path.with_name(f"{path.name}.bak-{time.strftime('%Y-%m-%d')}-watchlist")
+        backup = path.with_name(f"{path.name}.bak-{time.strftime('%Y-%m-%d-%H%M%S')}-watchlist")
         shutil.copyfile(path, backup)
+        for board in current:
+            if not board.get("company") and jw.registry_key(board) in labels:
+                board["company"] = labels[jw.registry_key(board)]
         jw.write_registry(current + additions, jw.BOARDS_PATH)
-        print(f"added {len(additions)} boards to {jw.BOARDS_PATH} (backup {backup.name})")
+        print(f"added {len(additions)} boards and named {len(labels)} in {jw.BOARDS_PATH} (backup {backup.name})")
     return 0
 
 
