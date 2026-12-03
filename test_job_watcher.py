@@ -2529,6 +2529,10 @@ class SmallLabSourceTests(unittest.TestCase):
              "tags": ["AI"], "regions": ["United States of America"]},
             {"name": "Bakery", "slug": "bakery", "status": "Active", "isHiring": True, "team_size": 4,
              "tags": ["Consumer"], "regions": ["United States of America"]},
+            {"name": "Drone Co", "slug": "drone-co", "status": "Active", "isHiring": True, "team_size": 4,
+             "tags": ["AI", "Drones"], "regions": ["United States of America"]},
+            {"name": "Orbit AI", "slug": "orbit-ai", "status": "Active", "isHiring": True, "team_size": 4, "tags": ["AI"],
+             "subindustry": "Industrials -> Aviation and Space", "regions": ["United States of America"]},
             {"name": "London AI", "slug": "london-ai", "status": "Active", "isHiring": True, "team_size": 4,
              "tags": ["AI"], "regions": ["United Kingdom"], "all_locations": "London, England, United Kingdom"},
         ]

@@ -3410,6 +3410,10 @@ YC_TECH_TAGS = {
     "Semiconductors", "Analytics", "Big Data", "LLMs", "Autonomous Vehicles", "Drones",
     "Quantum Computing", "Data Science", "Conversational AI", "AI Infrastructure",
 }
+# Aerospace and defense are excluded by default (see DEFAULT_EXCLUDED_COMPANIES); YC's
+# tags and subindustries catch the small ones no name list knows.
+YC_EXCLUDED_TAGS = {"Aerospace", "Drones", "Space Exploration", "Defense", "Satellites"}
+YC_EXCLUDED_SUBINDUSTRY_RE = re.compile(r"defense|aviation and space|drones", re.I)
 HN_SEARCH_URL = "https://hn.algolia.com/api/v1/search_by_date?tags=story,author_whoishiring&hitsPerPage=20"
 HN_ITEM_URL = "https://hn.algolia.com/api/v1/items/{id}"
 HN_INTERVAL_SECONDS = 12 * 60 * 60
@@ -3426,6 +3430,8 @@ def yc_hiring_companies(companies: list[dict]) -> list[dict]:
             or "US" in str(company.get("all_locations") or "")
         if (company.get("status") == "Active" and company.get("isHiring") and in_us
                 and set(company.get("tags") or []) & YC_TECH_TAGS
+                and not set(company.get("tags") or []) & YC_EXCLUDED_TAGS
+                and not YC_EXCLUDED_SUBINDUSTRY_RE.search(str(company.get("subindustry") or ""))
                 and 0 < int(company.get("team_size") or 0) <= YC_MAX_TEAM_SIZE and company.get("slug")):
             picked.append(company)
     return picked
