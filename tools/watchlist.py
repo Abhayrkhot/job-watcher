@@ -284,6 +284,9 @@ def main() -> int:
         for board in current:
             if not board.get("company") and jw.registry_key(board) in labels:
                 board["company"] = labels[jw.registry_key(board)]
+        # The watcher may have added some of these while the lookups ran.
+        present = {jw.registry_key(board) for board in current}
+        additions = [board for board in additions if jw.registry_key(board) not in present]
         jw.write_registry(current + additions, jw.BOARDS_PATH)
         print(f"added {len(additions)} boards and named {len(labels)} in {jw.BOARDS_PATH} (backup {backup.name})")
     return 0
