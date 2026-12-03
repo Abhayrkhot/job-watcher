@@ -7,9 +7,10 @@ labs, startups) each have a job board in the registry, and look up the missing o
     python3 tools/watchlist.py find --add      # ...and add the verified ones
     python3 tools/watchlist.py find Stripe Box # only these companies
 
-A lookup reads the company's careers pages for links or embeds of a board the watcher
-can read (Greenhouse, Ashby, Lever, Workday, iCIMS, ...), tries the Jibe search API on
-careers.<domain>, then guesses the board name on Greenhouse, Ashby and Lever. A guessed
+A lookup tries the Jibe search API on careers.<domain>, then a Phenom careers site's
+search (whose apply links name the ATS behind it), then the company's careers pages for
+links or embeds of a board the watcher can read (Greenhouse, Ashby, Lever, Gem, Workday,
+iCIMS, ...), then guesses the board name on Greenhouse, Ashby, Lever and Gem. A guessed
 board counts only when the board's own name (or website) matches the company, so a
 namesake is not added. Same honest User-Agent, timeouts and size caps as the watcher.
 """
@@ -121,6 +122,10 @@ def board_name(board: dict) -> tuple[str, int] | None:
             jobs = jw.fetch_json(f"https://api.lever.co/v0/postings/{slug}?mode=json") or []
             title = TITLE_RE.search(jw.fetch_html(f"https://jobs.lever.co/{slug}"))
             return (title.group(1).strip() if title else ""), len(jobs)
+        if board["provider"] == "gem":
+            jobs = jw.fetch_json(jw.GEM_JOBS_URL.format(slug=slug)) or []
+            title = TITLE_RE.search(jw.fetch_html(f"https://jobs.gem.com/{slug}"))  # "Groq Careers"
+            return (title.group(1).strip() if title else ""), len(jobs)
     except Exception:
         return None
     return None
@@ -135,6 +140,38 @@ def jibe_board(entry: dict) -> dict | None:
         if isinstance(payload, dict) and payload.get("jobs"):
             return {"provider": "jibe", "slug": host}
     return None
+
+
+PHENOM_SEARCH = {
+    "lang": "en_us", "deviceType": "desktop", "country": "us", "pageName": "search-results",
+    "ddoKey": "refineSearch", "sortBy": "Most recent", "subsearch": "", "from": 0, "jobs": True,
+    "counts": False, "all_fields": [], "size": 50, "clearAll": False, "jdsource": "facets",
+    "isSliderEnable": False, "pageId": "page20", "siteType": "external", "keywords": "",
+    "global": True, "selected_fields": {}, "locationData": {},
+}
+
+
+def phenom_boards(entry: dict) -> list[dict]:
+    """Boards behind a Phenom careers site (Yelp, Warner Bros. Discovery). Phenom's own
+    search ignores its date sort, but each job's apply link names the ATS that holds
+    it (iCIMS, Workday, ...), which the watcher reads with real posting dates. The
+    site is the company's own, so the boards its jobs link to are the company's."""
+    hosts = (f"careers.{entry['domain']}", f"jobs.{entry['domain']}", f"www.{label(entry)}.careers",
+             f"{label(entry)}.careers")
+    for host in hosts:
+        try:
+            payload = jw.fetch_json(f"https://{host}/widgets", json.dumps(PHENOM_SEARCH).encode())
+        except Exception:
+            continue
+        jobs = (((payload or {}).get("refineSearch") or {}).get("data") or {}).get("jobs") or []
+        found = {}
+        for job in jobs:
+            board = jw.board_from_url(str(job.get("applyUrl") or ""))
+            if board and board["provider"] in jw.SUPPORTED_PROVIDERS:
+                found.setdefault(jw.registry_key(board), board)
+        if found:
+            return list(found.values())
+    return []
 
 
 def names_company(entry: dict, board: dict) -> bool:
@@ -160,6 +197,11 @@ def find(entry: dict) -> dict:
     if board := jibe_board(entry):
         candidates.append({"board": board, "name": "", "jobs": None, "how": "jibe api", "verified": True})
         return {**entry, "candidates": candidates}
+    for board in phenom_boards(entry):
+        if board["provider"] != "icims" or icims_lists_jobs(board):
+            candidates.append({"board": board, "name": "", "jobs": None, "how": "phenom site", "verified": True})
+    if candidates:
+        return {**entry, "candidates": candidates}
     linked: dict[str, dict] = {}
     for template in CAREERS_PAGES:
         try:
@@ -171,7 +213,7 @@ def find(entry: dict) -> dict:
         if linked:
             break
     for board in linked.values():
-        if board["provider"] in ("greenhouse", "ashby", "lever"):
+        if board["provider"] in ("greenhouse", "ashby", "lever", "gem"):
             info = board_name(board)
             if info is None or not info[1] or jw.normalize_company(info[0].split("|")[0]) in jw.EXCLUDED_COMPANIES:
                 continue  # gone, empty, or a sister company we never poll (x.com links SpaceX)
@@ -181,7 +223,7 @@ def find(entry: dict) -> dict:
             candidates.append({"board": board, "name": "", "jobs": None, "how": "careers page", "verified": True})
     if not candidates:
         for slug in jw.slug_guesses(entry["company"], "https://" + entry["domain"]):
-            for provider in ("greenhouse", "ashby", "lever"):
+            for provider in ("greenhouse", "ashby", "lever", "gem"):
                 board = {"provider": provider, "slug": slug}
                 info = board_name(board)
                 if info and info[1]:

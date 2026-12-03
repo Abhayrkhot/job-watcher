@@ -52,6 +52,8 @@ MIGRATION_PROBE_URLS = {
     "greenhouse": "https://boards-api.greenhouse.io/v1/boards/{slug}/jobs",
     "ashby": "https://api.ashbyhq.com/posting-api/job-board/{slug}",
     "lever": "https://api.lever.co/v0/postings/{slug}?mode=json&limit=1",
+    # Greenhouse customers moving to Gem's ATS keep their board name (Retool).
+    "gem": "https://api.gem.com/job_board/v0/{slug}/job_posts/",
 }
 AGGREGATOR_INTERVAL_SECONDS = 15 * 60
 AGGREGATOR_INTERVALS = {"jobicy": 6 * 60 * 60}
@@ -67,7 +69,7 @@ FILTER_NO_SPONSORSHIP = os.environ.get("JOB_WATCHER_KEEP_NO_SPONSORSHIP") != "1"
 SUPPORTED_PROVIDERS = {
     "ashby", "greenhouse", "lever", "lever-eu", "recruitee", "smartrecruiters",
     "workable", "workday", "oracle", "bamboohr", "rippling", "jobvite", "jazzhr",
-    "amazon", "google", "apple", "meta", "eightfold", "icims", "ukg", "jibe",
+    "amazon", "google", "apple", "meta", "eightfold", "icims", "ukg", "jibe", "gem",
 }
 # --- Role filter --------------------------------------------------------------
 # Recall first: accept anything in the software / data / ML area and reject only
@@ -2247,6 +2249,36 @@ def fetch_jibe_board(board: dict, now: int) -> list[dict]:
     return jobs
 
 
+# --- Gem job boards -----------------------------------------------------------------
+# Enabled on 2026-12-03 by the owner's decision (see SOURCE_POLICY.md). Groq, Retool,
+# Bilt and other startups post on Gem's ATS (jobs.gem.com/<board>). Gem publishes a
+# Job Board API shaped like Greenhouse's whose list carries each description, so a
+# poll is one request.
+GEM_JOBS_URL = "https://api.gem.com/job_board/v0/{slug}/job_posts/"
+
+
+def fetch_gem_board(board: dict, now: int) -> list[dict]:
+    """A Gem job board. The slug is the board's name in its jobs.gem.com link."""
+    payload = fetch_json(GEM_JOBS_URL.format(slug=quoted_slug(board)), board=board)
+    jobs = []
+    for item in payload if isinstance(payload, list) else []:
+        posted = item.get("first_published_at") or item.get("created_at")
+        if not source_timestamp_is_recent(posted, now):
+            continue
+        locations = [str((item.get("location") or {}).get("name") or "")]
+        locations += [str((office.get("location") or {}).get("name") or office.get("name") or "")
+                      for office in item.get("offices") or [] if isinstance(office, dict)]
+        if item.get("location_type") == "remote" and not any(locations):
+            locations.append("Remote")
+        jobs.append(direct_job(
+            board, item.get("id"), str(item.get("title") or ""), locations,
+            str(item.get("absolute_url") or f'https://jobs.gem.com/{board["slug"]}/{item.get("id")}'),
+            str(item.get("content_plain") or "") or plain_text(str(item.get("content") or "")),
+            posted,
+        ))
+    return jobs
+
+
 # --- iCIMS and UKG -------------------------------------------------------------------
 # Enabled on 2026-11-28 by the owner's decision (see SOURCE_POLICY.md). About a third
 # of Simplify's new-grad roles sit on systems with no reader, iCIMS and UKG among the
@@ -2401,6 +2433,7 @@ CAREER_SITE_FETCHERS = {
     "meta": fetch_meta_board,
     "eightfold": fetch_eightfold_board,
     "jibe": fetch_jibe_board,
+    "gem": fetch_gem_board,
     "greenhouse": fetch_greenhouse_board,
     "smartrecruiters": fetch_smartrecruiters_board,
     "workday": fetch_workday_board,
@@ -2546,6 +2579,8 @@ def board_from_url(url: str, company: str = "") -> dict | None:
         board = {"provider": "bamboohr", "slug": host.split(".")[0]}
     elif host.endswith(".applytojob.com"):
         board = {"provider": "jazzhr", "slug": host.split(".")[0]}
+    elif host == "jobs.gem.com" and path:
+        board = {"provider": "gem", "slug": path[0]}
     elif host == "jobs.jobvite.com" and path:
         board = {"provider": "jobvite", "slug": path[0].lower()}
     elif host == "ats.rippling.com" and path:
@@ -2905,7 +2940,7 @@ JOB_BOARD_LINK_HOSTS_RE = re.compile(
     r"(?:jobs|careers)\.smartrecruiters\.com|apply\.workable\.com|[a-z0-9-]+\.recruitee\.com|"
     r".+\.myworkdayjobs\.com|.+\.myworkdaysite\.com|.+\.oraclecloud\.com|[a-z0-9-]+\.bamboohr\.com|"
     r"[a-z0-9-]+\.applytojob\.com|jobs\.jobvite\.com|ats\.rippling\.com|[a-z0-9-]+\.icims\.com|"
-    r"recruiting2?\.ultipro\.com|[a-z0-9-]+\.rec\.pro\.ukg\.net)$"
+    r"recruiting2?\.ultipro\.com|[a-z0-9-]+\.rec\.pro\.ukg\.net|jobs\.gem\.com)$"
 )
 
 

@@ -91,8 +91,11 @@ description. Microsoft's site answers 429 to a burst, so it is read one request
 every 15 seconds: the newest page of US jobs and two descriptions a poll, the rest on
 the next run. AMD, Rivian, GitHub, Garmin, DocuSign, and Costco show their iCIMS
 jobs on a Jibe careers site, whose search API lists US jobs newest first with full
-descriptions (one request a poll). Their first poll is a baseline like any other
-board's.
+descriptions (one request a poll). Gem job boards (Groq, Retool, Bilt) are read
+through Gem's public Job Board API, one request a poll. Phenom careers sites (Yelp,
+Warner Bros. Discovery) are not read themselves: their jobs apply through iCIMS or
+Workday, and that board is polled instead. Their first poll is a baseline like any
+other board's.
 
 ### Watchlist
 
@@ -101,8 +104,8 @@ tech (FAANG and the rest of the big software, chip, fintech, and platform
 employers), AI labs and AI startups, and well-known startups. `python3
 tools/watchlist.py` prints how many of each kind have a board in the registry and
 who is missing; `tools/watchlist.py find --add` looks up boards for the missing ones
-(the company's careers pages, its Jibe site, then its name on Greenhouse, Ashby, and
-Lever, accepted only when the board's own name or website is the company's) and adds
+(its Jibe site, the ATS behind its Phenom site, its careers pages, then its name on
+Greenhouse, Ashby, Lever, and Gem, accepted only when the board's own name or website is the company's) and adds
 the verified ones. Add a company to the watchlist and run it again.
 
 VC portfolio job boards on Getro (Accel, General Catalyst, Khosla, Insight, Thrive,

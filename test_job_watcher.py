@@ -2393,6 +2393,45 @@ class CoverageReaderTests(unittest.TestCase):
         self.assertEqual(slugs.count("co0"), 1)
 
 
+class GemReaderTests(unittest.TestCase):
+    NOW = int(time.time())
+
+    def test_gem_lists_recent_jobs_with_descriptions_in_one_request(self):
+        recent = datetime.fromtimestamp(self.NOW - 3600, timezone.utc).isoformat().replace("+00:00", "Z")
+        payload = [
+            {"id": "am9icG9z", "title": "Software Engineer, New Grad", "first_published_at": recent,
+             "location": {"name": "San Francisco, United States"},
+             "offices": [{"location": {"name": "Palo Alto, United States"}}],
+             "absolute_url": "https://jobs.gem.com/groq/am9icG9z",
+             "content_plain": "Build inference systems. BS in Computer Science.", "content": "<p>ignored</p>"},
+            {"id": "old", "title": "Software Engineer", "first_published_at": "2022-03-25T18:46:39.000Z",
+             "location": {"name": "San Francisco, United States"}},
+        ]
+        board = {"provider": "gem", "slug": "groq", "company": "Groq"}
+        with patch("job_watcher.fetch_json", return_value=payload) as fetch:
+            jobs = job_watcher.fetch_gem_board(board, self.NOW)
+        self.assertEqual(fetch.call_args[0][0], "https://api.gem.com/job_board/v0/groq/job_posts/")
+        self.assertEqual([job["id"] for job in jobs], ["gem:groq:am9icG9z"])
+        self.assertEqual(jobs[0]["locations"], ["San Francisco, United States", "Palo Alto, United States"])
+        self.assertEqual(jobs[0]["url"], "https://jobs.gem.com/groq/am9icG9z")
+        self.assertIn("BS in Computer Science", jobs[0]["description"])
+        self.assertTrue(matches(jobs[0]))
+
+    def test_gem_links_map_to_boards_and_gem_is_probed_for_moved_boards(self):
+        board = job_watcher.board_from_url("https://jobs.gem.com/retool/4003629005", "Retool")
+        self.assertEqual((board["provider"], board["slug"], board["company"]), ("gem", "retool", "Retool"))
+        self.assertTrue(job_watcher.JOB_BOARD_LINK_HOSTS_RE.match("jobs.gem.com"))
+        self.assertIn("gem", job_watcher.MIGRATION_PROBE_URLS)
+
+        def fetch(url):
+            if "api.gem.com" in url:
+                return [{"id": "1", "title": "Software Engineer"}]
+            raise urllib.error.HTTPError(url, 404, "Not Found", None, None)
+
+        moved = job_watcher.find_migrated_board({"provider": "greenhouse", "slug": "retool"}, fetch=fetch)
+        self.assertEqual(moved, {"provider": "gem", "slug": "retool", "migrated_from": "greenhouse:retool"})
+
+
 class WatchlistToolTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -2432,6 +2471,33 @@ class WatchlistToolTests(unittest.TestCase):
                                                 "LinkedIn Partner Sandbox - RSC test"))
         self.assertFalse(self.tool.name_matches({"company": "Basis", "domain": "getbasis.ai"},
                                                 "Basis | https://basis.com/company/"))
+
+    def test_a_phenom_site_leads_to_the_ats_its_jobs_apply_through(self):
+        payload = {"refineSearch": {"data": {"jobs": [
+            {"title": "Software Engineer", "applyUrl": "https://uscareers-yelp.icims.com/jobs/14046/software-engineer/login"},
+            {"title": "Data Scientist", "applyUrl": "https://uscareers-yelp.icims.com/jobs/14047/data-scientist/login"},
+            {"title": "Elsewhere", "applyUrl": "https://example.com/apply"},
+        ]}}}
+        urls = []
+
+        def fetch(url, data=None):
+            urls.append(url)
+            if url.startswith("https://www.yelp.careers/"):
+                self.assertEqual(json.loads(data)["ddoKey"], "refineSearch")
+                return payload
+            raise urllib.error.HTTPError(url, 404, "Not Found", None, None)
+
+        with patch("job_watcher.fetch_json", side_effect=fetch):
+            boards = self.tool.phenom_boards({"company": "Yelp", "domain": "yelp.com", "kind": "big-tech"})
+        self.assertEqual(boards, [{"provider": "icims", "slug": "uscareers-yelp.icims.com"}])
+        self.assertIn("https://www.yelp.careers/widgets", urls)
+
+    def test_a_gem_board_is_named_by_its_page_title(self):
+        with patch("job_watcher.fetch_json", return_value=[{"id": "1"}]), \
+                patch("job_watcher.fetch_html", return_value="<html><title>Groq Careers</title></html>"):
+            name, count = self.tool.board_name({"provider": "gem", "slug": "groq"})
+        self.assertEqual((name, count), ("Groq Careers", 1))
+        self.assertTrue(self.tool.name_matches({"company": "Groq", "domain": "groq.com"}, name))
 
     def test_a_linked_board_without_a_name_must_carry_the_company_in_its_slug(self):
         entry = {"company": "World Labs", "domain": "worldlabs.ai", "kind": "ai-lab"}
