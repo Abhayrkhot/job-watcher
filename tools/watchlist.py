@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Check that the companies on the watchlist (bootstrap/watchlist.json: big tech, AI
-labs, startups) each have a job board in the registry, and look up the missing ones.
+labs, inference companies, startups) each have a job board in the registry, and look up the missing ones.
 
     python3 tools/watchlist.py                 # coverage by kind, and who is missing
     python3 tools/watchlist.py find            # look up boards for missing companies
@@ -238,7 +238,7 @@ def main() -> int:
     boards = jw.load_boards()
     covered, missing = coverage(watchlist, boards)
     if not args:
-        for kind in ("big-tech", "ai-lab", "startup"):
+        for kind in ("big-tech", "ai-lab", "inference", "startup"):
             total = sum(1 for entry in covered + missing if entry["kind"] == kind)
             have = sum(1 for entry in covered if entry["kind"] == kind)
             print(f"{kind:9} {have:4} of {total:4} have a board")

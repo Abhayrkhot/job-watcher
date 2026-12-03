@@ -101,7 +101,9 @@ other board's.
 
 `bootstrap/watchlist.json` names about 500 companies the watcher must cover: big
 tech (FAANG and the rest of the big software, chip, fintech, and platform
-employers), AI labs and AI startups, and well-known startups. `python3
+employers), AI labs and AI startups, inference companies (serving platforms, GPU
+clouds, inference chips, the vLLM, SGLang, and LMCache companies), and well-known
+startups. `python3
 tools/watchlist.py` prints how many of each kind have a board in the registry and
 who is missing; `tools/watchlist.py find --add` looks up boards for the missing ones
 (its Jibe site, the ATS behind its Phenom site, its careers pages, then its name on

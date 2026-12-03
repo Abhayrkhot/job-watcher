@@ -2444,7 +2444,7 @@ class WatchlistToolTests(unittest.TestCase):
     def test_watchlist_entries_are_well_formed(self):
         entries = self.tool.load_watchlist()
         self.assertGreater(len(entries), 400)
-        self.assertEqual({entry["kind"] for entry in entries}, {"big-tech", "ai-lab", "startup"})
+        self.assertEqual({entry["kind"] for entry in entries}, {"big-tech", "ai-lab", "inference", "startup"})
         keys = [job_watcher.company_key(entry["company"]) for entry in entries]
         self.assertEqual(len(keys), len(set(keys)))
 

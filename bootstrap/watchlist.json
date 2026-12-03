@@ -912,22 +912,22 @@
  {
   "company": "Together AI",
   "domain": "together.ai",
-  "kind": "ai-lab"
+  "kind": "inference"
  },
  {
   "company": "Fireworks AI",
   "domain": "fireworks.ai",
-  "kind": "ai-lab"
+  "kind": "inference"
  },
  {
   "company": "Anyscale",
   "domain": "anyscale.com",
-  "kind": "ai-lab"
+  "kind": "inference"
  },
  {
   "company": "Modal",
   "domain": "modal.com",
-  "kind": "ai-lab"
+  "kind": "inference"
  },
  {
   "company": "Hugging Face",
@@ -1122,47 +1122,47 @@
  {
   "company": "Cerebras",
   "domain": "cerebras.ai",
-  "kind": "ai-lab"
+  "kind": "inference"
  },
  {
   "company": "Groq",
   "domain": "groq.com",
-  "kind": "ai-lab"
+  "kind": "inference"
  },
  {
   "company": "SambaNova",
   "domain": "sambanova.ai",
-  "kind": "ai-lab"
+  "kind": "inference"
  },
  {
   "company": "Etched",
   "domain": "etched.com",
-  "kind": "ai-lab"
+  "kind": "inference"
  },
  {
   "company": "d-Matrix",
   "domain": "d-matrix.ai",
-  "kind": "ai-lab"
+  "kind": "inference"
  },
  {
   "company": "Tenstorrent",
   "domain": "tenstorrent.com",
-  "kind": "ai-lab"
+  "kind": "inference"
  },
  {
   "company": "Lightmatter",
   "domain": "lightmatter.co",
-  "kind": "ai-lab"
+  "kind": "inference"
  },
  {
   "company": "Celestial AI",
   "domain": "celestial.ai",
-  "kind": "ai-lab"
+  "kind": "inference"
  },
  {
   "company": "MatX",
   "domain": "matx.com",
-  "kind": "ai-lab"
+  "kind": "inference"
  },
  {
   "company": "SiFive",
@@ -1172,27 +1172,27 @@
  {
   "company": "Lambda",
   "domain": "lambda.ai",
-  "kind": "ai-lab"
+  "kind": "inference"
  },
  {
   "company": "CoreWeave",
   "domain": "coreweave.com",
-  "kind": "ai-lab"
+  "kind": "inference"
  },
  {
   "company": "Crusoe",
   "domain": "crusoe.ai",
-  "kind": "ai-lab"
+  "kind": "inference"
  },
  {
   "company": "Nebius",
   "domain": "nebius.com",
-  "kind": "ai-lab"
+  "kind": "inference"
  },
  {
   "company": "Baseten",
   "domain": "baseten.co",
-  "kind": "ai-lab"
+  "kind": "inference"
  },
  {
   "company": "Pinecone",
@@ -2493,5 +2493,290 @@
   "company": "Rocket Money",
   "domain": "rocketmoney.com",
   "kind": "startup"
+ },
+ {
+  "company": "DeepInfra",
+  "domain": "deepinfra.com",
+  "kind": "inference"
+ },
+ {
+  "company": "Fal",
+  "domain": "fal.ai",
+  "kind": "inference"
+ },
+ {
+  "company": "Replicate",
+  "domain": "replicate.com",
+  "kind": "inference"
+ },
+ {
+  "company": "Hyperbolic",
+  "domain": "hyperbolic.xyz",
+  "kind": "inference"
+ },
+ {
+  "company": "Inference.net",
+  "domain": "inference.net",
+  "kind": "inference"
+ },
+ {
+  "company": "Featherless AI",
+  "domain": "featherless.ai",
+  "kind": "inference"
+ },
+ {
+  "company": "Novita AI",
+  "domain": "novita.ai",
+  "kind": "inference"
+ },
+ {
+  "company": "Parasail",
+  "domain": "parasail.io",
+  "kind": "inference"
+ },
+ {
+  "company": "Cerebrium",
+  "domain": "cerebrium.ai",
+  "kind": "inference"
+ },
+ {
+  "company": "Beam",
+  "domain": "beam.cloud",
+  "kind": "inference"
+ },
+ {
+  "company": "RunPod",
+  "domain": "runpod.io",
+  "kind": "inference"
+ },
+ {
+  "company": "Vast.ai",
+  "domain": "vast.ai",
+  "kind": "inference"
+ },
+ {
+  "company": "Lightning AI",
+  "domain": "lightning.ai",
+  "kind": "inference"
+ },
+ {
+  "company": "SF Compute",
+  "domain": "sfcompute.com",
+  "kind": "inference"
+ },
+ {
+  "company": "Foundry",
+  "domain": "mlfoundry.com",
+  "kind": "inference"
+ },
+ {
+  "company": "Inferact",
+  "domain": "inferact.ai",
+  "kind": "inference"
+ },
+ {
+  "company": "RadixArk",
+  "domain": "radixark.ai",
+  "kind": "inference"
+ },
+ {
+  "company": "Tensormesh",
+  "domain": "tensormesh.ai",
+  "kind": "inference"
+ },
+ {
+  "company": "FriendliAI",
+  "domain": "friendli.ai",
+  "kind": "inference"
+ },
+ {
+  "company": "Nscale",
+  "domain": "nscale.com",
+  "kind": "inference"
+ },
+ {
+  "company": "Voltage Park",
+  "domain": "voltagepark.com",
+  "kind": "inference"
+ },
+ {
+  "company": "TensorWave",
+  "domain": "tensorwave.com",
+  "kind": "inference"
+ },
+ {
+  "company": "Fluidstack",
+  "domain": "fluidstack.io",
+  "kind": "inference"
+ },
+ {
+  "company": "Hot Aisle",
+  "domain": "hotaisle.xyz",
+  "kind": "inference"
+ },
+ {
+  "company": "Positron AI",
+  "domain": "positron.ai",
+  "kind": "inference"
+ },
+ {
+  "company": "Rain AI",
+  "domain": "rain.ai",
+  "kind": "inference"
+ },
+ {
+  "company": "EnCharge AI",
+  "domain": "enchargeai.com",
+  "kind": "inference"
+ },
+ {
+  "company": "Axelera AI",
+  "domain": "axelera.ai",
+  "kind": "inference"
+ },
+ {
+  "company": "Tensordyne",
+  "domain": "tensordyne.ai",
+  "kind": "inference"
+ },
+ {
+  "company": "FuriosaAI",
+  "domain": "furiosa.ai",
+  "kind": "inference"
+ },
+ {
+  "company": "Rebellions",
+  "domain": "rebellions.ai",
+  "kind": "inference"
+ },
+ {
+  "company": "Taalas",
+  "domain": "taalas.com",
+  "kind": "inference"
+ },
+ {
+  "company": "Fractile",
+  "domain": "fractile.ai",
+  "kind": "inference"
+ },
+ {
+  "company": "SiMa.ai",
+  "domain": "sima.ai",
+  "kind": "inference"
+ },
+ {
+  "company": "Hailo",
+  "domain": "hailo.ai",
+  "kind": "inference"
+ },
+ {
+  "company": "Quadric",
+  "domain": "quadric.io",
+  "kind": "inference"
+ },
+ {
+  "company": "Ampere Computing",
+  "domain": "amperecomputing.com",
+  "kind": "inference"
+ },
+ {
+  "company": "Ayar Labs",
+  "domain": "ayarlabs.com",
+  "kind": "inference"
+ },
+ {
+  "company": "Modular",
+  "domain": "modular.com",
+  "kind": "inference"
+ },
+ {
+  "company": "OpenRouter",
+  "domain": "openrouter.ai",
+  "kind": "inference"
+ },
+ {
+  "company": "Martian",
+  "domain": "withmartian.com",
+  "kind": "inference"
+ },
+ {
+  "company": "Not Diamond",
+  "domain": "notdiamond.ai",
+  "kind": "inference"
+ },
+ {
+  "company": "Portkey",
+  "domain": "portkey.ai",
+  "kind": "inference"
+ },
+ {
+  "company": "Helicone",
+  "domain": "helicone.ai",
+  "kind": "inference"
+ },
+ {
+  "company": "Doubleword",
+  "domain": "doubleword.ai",
+  "kind": "inference"
+ },
+ {
+  "company": "Lamini",
+  "domain": "lamini.ai",
+  "kind": "inference"
+ },
+ {
+  "company": "Inception Labs",
+  "domain": "inceptionlabs.ai",
+  "kind": "inference"
+ },
+ {
+  "company": "Cartesia",
+  "domain": "cartesia.ai",
+  "kind": "inference"
+ },
+ {
+  "company": "Zyphra",
+  "domain": "zyphra.com",
+  "kind": "inference"
+ },
+ {
+  "company": "BentoML",
+  "domain": "bentoml.com",
+  "kind": "inference"
+ },
+ {
+  "company": "Nexa AI",
+  "domain": "nexa.ai",
+  "kind": "inference"
+ },
+ {
+  "company": "Ollama",
+  "domain": "ollama.com",
+  "kind": "inference"
+ },
+ {
+  "company": "Gensyn",
+  "domain": "gensyn.ai",
+  "kind": "inference"
+ },
+ {
+  "company": "Luminal",
+  "domain": "luminalai.com",
+  "kind": "inference"
+ },
+ {
+  "company": "Clarifai",
+  "domain": "clarifai.com",
+  "kind": "inference"
+ },
+ {
+  "company": "Inference Labs",
+  "domain": "inferencelabs.com",
+  "kind": "inference"
+ },
+ {
+  "company": "Outerbounds",
+  "domain": "outerbounds.com",
+  "kind": "inference"
  }
 ]
