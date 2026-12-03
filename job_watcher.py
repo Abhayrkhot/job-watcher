@@ -3441,10 +3441,14 @@ def yc_hiring_companies(companies: list[dict]) -> list[dict]:
 
 
 def add_discovered_boards(new_boards: list[dict], registry_path: Path, label: str) -> None:
-    if not new_boards:
-        return
     source_path = registry_path if registry_path.exists() else BOOTSTRAP_BOARDS_PATH
     current = json.loads(source_path.read_text()) if source_path.exists() else []
+    # Checked against the file itself, not only the caller's list: a board another
+    # source wrote since the run started is not added twice.
+    present = {registry_key(board) for board in current}
+    new_boards = [board for board in new_boards if registry_key(board) not in present]
+    if not new_boards:
+        return
     write_registry(current + new_boards, registry_path)
     counts = Counter(board["provider"] for board in new_boards)
     print(f"{label}: added {len(new_boards)} boards: " + ", ".join(
