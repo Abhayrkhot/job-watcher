@@ -2583,6 +2583,70 @@ class SmallLabSourceTests(unittest.TestCase):
                          [{"provider": "ashby", "slug": "acme-ai", "company": "Acme AI", "source": "hn-whoishiring"}])
 
 
+class AshbyPageTests(unittest.TestCase):
+    NOW = int(time.time())
+
+    @staticmethod
+    def page(data, posting=None):
+        html_page = "<script>window.__appData = " + json.dumps(data) + ";</script>"
+        if posting:
+            html_page += '<script type="application/ld+json">' + json.dumps({"@type": "JobPosting", **posting}) + "</script>"
+        return html_page
+
+    @staticmethod
+    def api_404(url, data=None, board=None):
+        raise urllib.error.HTTPError(url, 404, "Not Found", None, None)
+
+    def test_a_board_with_the_api_off_is_read_from_its_page(self):
+        today = time.strftime("%Y-%m-%d", time.gmtime(self.NOW))
+        board_page = self.page({"jobBoard": {"jobPostings": [
+            {"id": "aaa", "title": "Software Engineer, New Grad", "locationName": "San Francisco"},
+            {"id": "bbb", "title": "Software Engineer", "locationName": "New York"},
+            {"id": "ccc", "title": "Account Executive", "locationName": "Remote"},
+        ]}})
+        job_page = self.page({"posting": {"title": "Software Engineer, New Grad", "isListed": True,
+                                          "descriptionHtml": "<p>Build trading tools. BS in CS.</p>",
+                                          "locationName": "San Francisco", "secondaryLocationNames": ["Remote - US"]}},
+                             {"datePosted": today, "jobLocation": [{"address": {"addressLocality": "San Francisco",
+                                                                                "addressRegion": "CA", "addressCountry": "US"}}]})
+        urls = []
+
+        def fetch(url):
+            urls.append(url)
+            return job_page if url.endswith("/aaa") else board_page
+
+        board = {"provider": "ashby", "slug": "whatnot", "company": "Whatnot", "_known_ids": frozenset({"bbb"})}
+        with patch("job_watcher.fetch_json", side_effect=self.api_404), patch("job_watcher.fetch_html", side_effect=fetch):
+            jobs = job_watcher.read_board(board)
+        self.assertEqual(urls, ["https://jobs.ashbyhq.com/whatnot", "https://jobs.ashbyhq.com/whatnot/aaa"])
+        job = jobs[0]
+        self.assertEqual(job["url"], "https://jobs.ashbyhq.com/whatnot/aaa")
+        self.assertEqual(job["locations"], ["San Francisco", "Remote - US", "San Francisco, CA, United States"])
+        self.assertIn("BS in CS", job["description"])
+        self.assertEqual(job["posted_precision"], "date")
+        self.assertTrue(matches(job))
+        self.assertEqual(sorted(board["_listed_ids"]), ["aaa", "bbb", "ccc"])
+
+    def test_a_board_gone_from_both_keeps_the_404(self):
+        def page_404(url):
+            raise urllib.error.HTTPError(url, 404, "Not Found", None, None)
+
+        for fetch_page in (page_404, lambda url: "<html>no data</html>"):
+            with patch("job_watcher.fetch_json", side_effect=self.api_404), \
+                    patch("job_watcher.fetch_html", side_effect=fetch_page):
+                with self.assertRaises(urllib.error.HTTPError) as caught:
+                    job_watcher.read_board({"provider": "ashby", "slug": "gone"})
+            self.assertEqual(caught.exception.code, 404)
+            self.assertIn("api.ashbyhq.com", caught.exception.url)
+
+    def test_an_unlisted_job_page_gives_no_job(self):
+        board_page = self.page({"jobBoard": {"jobPostings": [{"id": "x", "title": "Software Engineer"}]}})
+        hidden = self.page({"posting": {"title": "Software Engineer", "isListed": False}})
+        with patch("job_watcher.fetch_json", side_effect=self.api_404), \
+                patch("job_watcher.fetch_html", side_effect=lambda url: hidden if url.endswith("/x") else board_page):
+            self.assertEqual(job_watcher.read_board({"provider": "ashby", "slug": "acme"}), [])
+
+
 class WatchlistToolTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):

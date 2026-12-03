@@ -92,7 +92,10 @@ every 15 seconds: the newest page of US jobs and two descriptions a poll, the re
 the next run. AMD, Rivian, GitHub, Garmin, DocuSign, and Costco show their iCIMS
 jobs on a Jibe careers site, whose search API lists US jobs newest first with full
 descriptions (one request a poll). Gem job boards (Groq, Retool, Bilt) are read
-through Gem's public Job Board API, one request a poll. Phenom careers sites (Yelp,
+through Gem's public Job Board API, one request a poll. When an Ashby board's posting API
+answers 404 but its jobs.ashbyhq.com page still lists jobs (Whatnot, EvenUp, Augment,
+Chainlink Labs, Cherry), the page is read instead, and each new job's page for its
+description and posting date. Phenom careers sites (Yelp,
 Warner Bros. Discovery) are not read themselves: their jobs apply through iCIMS or
 Workday, and that board is polled instead. Their first poll is a baseline like any
 other board's.

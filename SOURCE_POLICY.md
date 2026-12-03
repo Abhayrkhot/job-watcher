@@ -115,6 +115,16 @@ poll. Getro's own listings are never alerted, and Getro links to LinkedIn are ig
 | --- | --- | --- |
 | Getro | `POST https://api.getro.com/api/v2/collections/<network>/search/jobs` for Accel, General Catalyst, Khosla, Insight, Thrive, Menlo, GGV, 8VC, NFX, and (added the same day for small AI and deep-tech companies) SV Angel, Lux, FirstMark, Foundation Capital, Innovation Endeavors, Madrona, Scale Venture Partners, Headline, and Lerer Hippeau, filtered to entry-level and associate US software, data, and IT jobs | Each network at most every 3 hours; 20 per page, at most 15 pages, back to two weeks; excluded companies and deny-listed boards are skipped |
 
+### Ashby job pages (2026-12-03)
+
+Enabled on 2026-12-03 by the owner's decision. Some companies turn Ashby's public
+posting API off while their jobs.ashbyhq.com page still lists their jobs (Whatnot,
+EvenUp, Augment, Chainlink Labs, Cherry).
+
+| Source | Endpoint | Constraints |
+| --- | --- | --- |
+| Ashby job pages | Only after the posting API answers 404: `GET https://jobs.ashbyhq.com/<board>` (the job list in the page's own data), then `GET https://jobs.ashbyhq.com/<board>/<job id>` for each new ID whose title passes (description and schema.org `datePosted`) | Same cadence as other Ashby boards; job pages only for new IDs, at most 25 a poll; a board whose page is gone too keeps the 404 and goes through the missing-board handling |
+
 ### Small labs and startups (2026-12-03)
 
 Enabled on 2026-12-03 by the owner's decision: small labs and startups, where few people

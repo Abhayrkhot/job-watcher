@@ -1390,7 +1390,12 @@ def read_board(board: dict) -> list[dict]:
                 posted_at,
             ))
     elif provider == "ashby":
-        payload = fetch_json(f"https://api.ashbyhq.com/posting-api/job-board/{slug}", board=board)
+        try:
+            payload = fetch_json(f"https://api.ashbyhq.com/posting-api/job-board/{slug}", board=board)
+        except urllib.error.HTTPError as exc:
+            if exc.code != 404:
+                raise
+            return fetch_ashby_page_board(board, int(time.time()), exc)
         for item in payload.get("jobs", []):
             if not item.get("isListed", True):
                 continue
@@ -1495,6 +1500,7 @@ def read_board(board: dict) -> list[dict]:
 DETAIL_PROVIDERS = {
     "greenhouse", "smartrecruiters", "workday", "oracle", "bamboohr", "rippling", "jobvite",
     "amazon", "google", "apple", "meta", "eightfold", "icims", "ukg", "yc",
+    "ashby",  # only its job-page fallback (fetch_ashby_page_board) uses the known IDs
 }
 MAX_DETAIL_FETCHES_PER_BOARD = 25
 WORKDAY_PAGE_SIZE = 20
@@ -2263,6 +2269,62 @@ def fetch_jibe_board(board: dict, now: int) -> list[dict]:
             posted,
         ))
     return jobs
+
+
+# --- Ashby job pages ---------------------------------------------------------------
+# Enabled on 2026-12-03 by the owner's decision (see SOURCE_POLICY.md). Some companies
+# turn Ashby's public posting API off (it answers 404) while their jobs.ashbyhq.com page
+# still lists every job in the page's own data: Whatnot, EvenUp, Augment, Chainlink
+# Labs, Cherry. For those the board page gives job IDs and titles, and each new job's
+# page its description and schema.org posting date.
+ASHBY_PAGE_URL = "https://jobs.ashbyhq.com/{slug}"
+ASHBY_APP_DATA_RE = re.compile(r"window\.__appData\s*=\s*")
+
+
+def ashby_app_data(page_html: str) -> dict:
+    match = ASHBY_APP_DATA_RE.search(page_html)
+    if not match:
+        return {}
+    data, _ = json.JSONDecoder().raw_decode(page_html, match.end())
+    return data if isinstance(data, dict) else {}
+
+
+def fetch_ashby_page_board(board: dict, now: int, api_error: urllib.error.HTTPError) -> list[dict]:
+    """An Ashby board whose posting API is off. A board with no page either keeps the
+    API's 404, so the missing-board handling (migration probe, failure count) runs."""
+    slug = quoted_slug(board)
+    try:
+        data = ashby_app_data(fetch_html(ASHBY_PAGE_URL.format(slug=slug)))
+    except urllib.error.HTTPError as exc:
+        if exc.code == 404:
+            raise api_error from None
+        raise
+    if not isinstance(data.get("jobBoard"), dict):
+        raise api_error
+    plan = DetailPlan(board)
+    for posting in data["jobBoard"].get("jobPostings") or []:
+        # The list carries no dates: every new ID gets its page read (the job's own
+        # date decides whether it is recent), also on a board's first poll.
+        plan.consider(posting.get("id"), posting.get("title"), True, posting, just_posted=True)
+
+    def one(job_id, posting):
+        url = f"{ASHBY_PAGE_URL.format(slug=slug)}/{urllib.parse.quote(job_id)}"
+        page = fetch_html(url)
+        detail = ashby_app_data(page).get("posting") or {}
+        if detail.get("isListed") is False:
+            return None
+        listing = posting_page_text(page) if not detail.get("descriptionHtml") else ""
+        locations = [str(detail.get("locationName") or posting.get("locationName") or "")]
+        locations += [str(value) for value in detail.get("secondaryLocationNames") or []]
+        locations += posting_locations(ld := ld_job_posting(page))
+        return with_posting(direct_job(
+            board, job_id, str(detail.get("title") or posting.get("title") or ""),
+            [location for location in locations if location], url,
+            plain_text(str(detail.get("descriptionHtml") or "")) or listing,
+            None,
+        ), ld.get("datePosted"), now)
+
+    return plan.details(one)
 
 
 # --- Gem job boards -----------------------------------------------------------------
